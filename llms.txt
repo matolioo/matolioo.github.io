@@ -1,0 +1,19 @@
+# SuCasa Design
+
+> SuCasa Design d.o.o. iz Osijeka izrađuje namještaj po mjeri: kuhinje, ugradbene ormare, kupaonski namještaj, namještaj za dnevni boravak i spavaće sobe. Radimo po cijeloj Hrvatskoj.
+
+- Ured za klijente: Šetalište Petra Preradovića 8, 31000 Osijek
+- Telefon: 099 440 4040
+- E-mail: kontakt@sucasa-design.com
+- Radno vrijeme: ponedjeljak – petak, 7:00 – 16:00
+- Prostor mjerimo laserom, a prije izrade namještaj se vidi u 3D prikazu.
+- Montaža je besplatna. Na namještaj dajemo pisanu garanciju.
+
+## Stranice
+
+- [Kuhinje po mjeri](https://sucasa-design.com/kuhinje-po-mjeri.html): projekti kuhinja s opisima i fotografijama
+- [Ugradbeni ormari](https://sucasa-design.com/ugradbeni-ormari.html): ormari preko cijelog zida, oko vrata i ispod stepenica
+- [Kupaonski namještaj](https://sucasa-design.com/kupaonski-namjestaj.html): kupaonski ormarići i elementi iznad WC-a
+- [Dnevni boravak](https://sucasa-design.com/dnevni-boravak.html): TV zidovi, vitrine i ormari
+- [Spavaće sobe](https://sucasa-design.com/spavace-sobe.html): ormari za spavaću sobu
+- [Kontakt i upit](https://sucasa-design.com/upit.html): obrazac za upit, telefon i adresa

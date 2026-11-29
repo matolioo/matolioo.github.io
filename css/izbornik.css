@@ -1,0 +1,19 @@
+/* Izbornik: računalo i mobitel */
+.zaglavlje-desno { display: flex; align-items: center; gap: .5rem; }
+.izbornik-gumb { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); background: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; color: #24282A; }
+.izbornik-gumb svg { width: 1.25rem; height: 1.25rem; }
+.izbornik-gumb .zatvori { display: none; }
+.zaglavlje.otvoren .izbornik-gumb .otvori { display: none; }
+.zaglavlje.otvoren .izbornik-gumb .zatvori { display: block; }
+@media (min-width: 1150px) { .izbornik-gumb { display: none; } .izbornik { gap: 1.6rem !important; } }
+@media (max-width: 1149px) {
+  .zaglavlje.otvoren .izbornik {
+    display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%;
+    background: #F6F6F4; border-bottom: 1px solid rgba(0,0,0,.08); padding: .5rem 1.25rem 1.25rem;
+    box-shadow: 0 24px 40px -24px rgba(0,0,0,.25); max-height: calc(100dvh - 4.25rem); overflow-y: auto;
+  }
+  .zaglavlje.otvoren .izbornik a { font-size: 1.15rem; color: #24282A; padding: .85rem 0; border-bottom: 1px solid rgba(0,0,0,.07); }
+  .zaglavlje.otvoren .izbornik a:last-child { border-bottom: 0; }
+  .zaglavlje.otvoren .izbornik a[aria-current] { color: #2F7A82; font-weight: 600; }
+}
+@media (min-width: 760px) and (max-width: 1149px) { .zaglavlje.otvoren .izbornik { padding: .5rem 2.5rem 1.5rem; } }

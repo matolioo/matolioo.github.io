@@ -1,0 +1,25 @@
+/*
+  Animacije i sitne dorade (smirena verzija, studeni 2026.)
+  - Jedini pokret: slike i kartice se lagano pojave kad dođu na ekran (js/animacije.js).
+  - Naslovi i tekst se nikad ne skrivaju i ne miču.
+  - Bez JavaScripta ili kad posjetitelj u postavkama uređaja ima "smanji kretanje",
+    sve je odmah vidljivo i ništa se ne pomiče.
+*/
+
+/* Lagano pojavljivanje: element je prozirniji i 14 px niže, pa klizne na mjesto. */
+.anim :is(.plocica, .mozaik figure, .radovi figure, .korak, .vrsta, .tocka, .ukljuceno figure, .recenzija, .ostala) {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .7s ease-out, transform .7s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--kasni, 0s);
+}
+.anim .vidljivo { opacity: 1 !important; transform: none !important; }
+
+/* Na uređajima na dodir zaglavlje je puna boja umjesto zamućenja (lakše za grafiku telefona). */
+@media (hover: none), (pointer: coarse) {
+  .zaglavlje { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(246, 246, 244, .97); }
+}
+
+/* Dodirne površine od najmanje 44 px. */
+.vrste-kuhinja a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.podnozje-mreze a, .mrvice a { display: inline-block; padding-block: .6rem; }
+.podnozje-mreze { flex-wrap: wrap; }
