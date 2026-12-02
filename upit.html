@@ -19,6 +19,7 @@
 <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/podstranice.css">
 <link rel="stylesheet" href="css/izbornik.css">
+<link rel="stylesheet" href="css/upit.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -55,71 +56,98 @@
     <div class="upit-mreza">
       <div class="upit-naslov">
         <h1>Pošaljite upit</h1>
-        <p class="uvod-tekst">Napišite nam što trebate i ostavite broj telefona. Javimo se i dogovorimo izmjeru.</p>
+        <p class="uvod-tekst">Četiri kratka pitanja, manje od minute. Javimo se i dogovorimo izmjeru.</p>
       </div>
       <div class="upit-forma">
-        <form class="forma" id="forma-upit" action="https://formsubmit.co/kontakt@sucasa-design.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="Novi upit sa stranice sucasa-design.com">
+        <form class="forma forma--koraci" id="forma-upit" action="https://formsubmit.co/kontakt@sucasa-design.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" id="naslov-maila" value="Novi upit sa stranice sucasa-design.com">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://sucasa-design.com/upit.html?poslano=1">
           <input type="hidden" name="Zanima me" id="zanima-skupno" value="">
           <div class="forma-zamka" aria-hidden="true"><label>Ne ispunjavajte <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
-          <fieldset>
-            <legend>Što vas zanima?</legend>
-            <div class="izbor">
-              <label><input type="checkbox" value="Kuhinja"><span>Kuhinja</span></label>
-              <label><input type="checkbox" value="Ugradbeni ormar"><span>Ugradbeni ormar</span></label>
-              <label><input type="checkbox" value="Kupaonski namještaj"><span>Kupaonski namještaj</span></label>
-              <label><input type="checkbox" value="Dnevni boravak"><span>Dnevni boravak</span></label>
-              <label><input type="checkbox" value="Spavaća soba"><span>Spavaća soba</span></label>
-              <label><input type="checkbox" value="Dječja soba"><span>Dječja soba</span></label>
-              <label><input type="checkbox" value="Nešto drugo"><span>Nešto drugo</span></label>
-            </div>
-          </fieldset>
-
-          <div class="forma-red">
-            <div>
-              <label class="naziv" for="ime">Ime i prezime</label>
-              <input type="text" id="ime" name="Ime i prezime" autocomplete="name" required>
-            </div>
-            <div>
-              <label class="naziv" for="telefon">Telefon</label>
-              <input type="tel" id="telefon" name="Telefon" autocomplete="tel" inputmode="tel" required>
+          <div class="koraci-vrh" id="koraci-vrh" hidden>
+            <div class="koraci-traka" aria-hidden="true"><span id="koraci-ispuna"></span></div>
+            <div class="koraci-info">
+              <button type="button" class="koraci-natrag" id="koraci-natrag">← Natrag</button>
+              <span id="korak-oznaka" aria-live="polite">Korak 1 od 4</span>
             </div>
           </div>
 
-          <div class="forma-red">
-            <div>
-              <label class="naziv" for="email">E-mail <span class="neobavezno">(nije obavezno)</span></label>
-              <input type="email" id="email" name="email" autocomplete="email">
+          <section class="korak-forme" role="group" aria-labelledby="k1">
+            <h2 class="korak-pitanje" id="k1" tabindex="-1">Što trebate?</h2>
+            <p class="korak-pomoc">Možete označiti i više toga.</p>
+            <div class="plocice" id="zanima">
+              <label class="plocica"><input type="checkbox" value="Kuhinja" data-za="kuhinja"><span>Kuhinja</span></label>
+              <label class="plocica"><input type="checkbox" value="Ugradbeni ormar" data-za="ormar"><span>Ugradbeni ormar</span></label>
+              <label class="plocica"><input type="checkbox" value="Kupaonski namještaj" data-za="kupaonica"><span>Kupaonski namještaj</span></label>
+              <label class="plocica"><input type="checkbox" value="Dnevni boravak" data-za="dnevni-boravak"><span>Dnevni boravak</span></label>
+              <label class="plocica"><input type="checkbox" value="Spavaća soba" data-za="spavaca-soba"><span>Spavaća soba</span></label>
+              <label class="plocica"><input type="checkbox" value="Dječja soba"><span>Dječja soba</span></label>
+              <label class="plocica plocica--siroka"><input type="checkbox" value="Nešto drugo"><span>Nešto drugo</span></label>
+            </div>
+            <p class="korak-napomena" id="k1-napomena" role="alert" hidden>Označite barem jedno – ako niste sigurni, odaberite „Nešto drugo”.</p>
+            <button type="button" class="gumb gumb--glavni" data-dalje>Dalje</button>
+          </section>
+
+          <section class="korak-forme" role="group" aria-labelledby="k2">
+            <h2 class="korak-pitanje" id="k2" tabindex="-1">Kada biste htjeli krenuti?</h2>
+            <div class="plocice plocice--popis" id="kada">
+              <label class="plocica"><input type="radio" name="Kada" value="Što prije"><span>Što prije</span></label>
+              <label class="plocica"><input type="radio" name="Kada" value="U idućih 1–3 mjeseca"><span>U idućih 1–3 mjeseca</span></label>
+              <label class="plocica"><input type="radio" name="Kada" value="Za više od 3 mjeseca"><span>Za više od 3 mjeseca</span></label>
+              <label class="plocica"><input type="radio" name="Kada" value="Samo se raspitujem"><span>Samo se raspitujem</span></label>
+            </div>
+            <button type="button" class="gumb gumb--glavni" data-dalje id="k2-dalje" hidden>Dalje</button>
+          </section>
+
+          <section class="korak-forme" role="group" aria-labelledby="k3">
+            <h2 class="korak-pitanje" id="k3" tabindex="-1">Imate li fotografije ili mjere prostora?</h2>
+            <p class="korak-pomoc">Nije obavezno. Ako nemate mjere, nije problem – izmjeru radimo mi.</p>
+            <div class="datoteka">
+              <label class="datoteka-gumb"><input type="file" id="slike" name="attachment" accept="image/*,.pdf" multiple><span>Dodajte fotografije ili skicu</span></label>
+              <span class="datoteka-odabrano" id="slike-odabrano" hidden></span>
+              <span class="napomena-polje">Do 10 MB ukupno. Fotografije s mobitela su sasvim dovoljne.</span>
             </div>
             <div>
-              <label class="naziv" for="mjesto">Mjesto <span class="neobavezno">(nije obavezno)</span></label>
-              <input type="text" id="mjesto" name="Mjesto" autocomplete="address-level2" placeholder="npr. Osijek">
+              <label class="naziv" for="opis">Kratki opis <span class="neobavezno">(nije obavezno)</span></label>
+              <textarea id="opis" name="Opis" placeholder="Npr. kutna kuhinja, zidovi oko 3200 i 2100 mm."></textarea>
             </div>
-          </div>
+            <p class="korak-napomena" id="k3-napomena" role="alert" hidden></p>
+            <button type="button" class="gumb gumb--glavni" data-dalje id="k3-dalje">Preskoči</button>
+          </section>
 
-          <div>
-            <label class="naziv" for="opis">Napišite nekoliko riječi o prostoru</label>
-            <textarea id="opis" name="Opis" placeholder="Npr. kutna kuhinja, zidovi oko 3200 i 2100 mm. Ako nemate mjere, nije problem – izmjeru radimo mi."></textarea>
-          </div>
-
-          <div class="datoteka">
-            <span class="naziv">Fotografije ili skica prostora <span class="neobavezno">(nije obavezno)</span></span>
-            <label class="datoteka-gumb"><input type="file" id="slike" name="attachment" accept="image/*,.pdf" multiple><span>Dodajte fotografije</span></label>
-            <span class="datoteka-odabrano" id="slike-odabrano" hidden></span>
-            <span class="napomena-polje">Do 10 MB ukupno. Fotografije s mobitela su sasvim dovoljne.</span>
-          </div>
-
-          <label class="privola"><input type="checkbox" name="Privola" value="Da" required><span>Pristajem da SuCasa Design ove podatke koristi samo za odgovor na moj upit.</span></label>
-
-          <p class="forma-greska" id="forma-greska" role="alert" hidden></p>
-          <button type="submit" class="gumb gumb--glavni">Pošaljite upit</button>
+          <section class="korak-forme" role="group" aria-labelledby="k4">
+            <h2 class="korak-pitanje" id="k4" tabindex="-1">Kome se javljamo?</h2>
+            <div class="forma-red">
+              <div>
+                <label class="naziv" for="ime">Ime i prezime</label>
+                <input type="text" id="ime" name="Ime i prezime" autocomplete="name" required>
+              </div>
+              <div>
+                <label class="naziv" for="telefon">Telefon</label>
+                <input type="tel" id="telefon" name="Telefon" autocomplete="tel" inputmode="tel" required>
+              </div>
+            </div>
+            <div class="forma-red">
+              <div>
+                <label class="naziv" for="email">E-mail <span class="neobavezno">(nije obavezno)</span></label>
+                <input type="email" id="email" name="email" autocomplete="email">
+              </div>
+              <div>
+                <label class="naziv" for="mjesto">Mjesto <span class="neobavezno">(nije obavezno)</span></label>
+                <input type="text" id="mjesto" name="Mjesto" autocomplete="address-level2" placeholder="npr. Osijek">
+              </div>
+            </div>
+            <p class="forma-greska" id="forma-greska" role="alert" hidden></p>
+            <button type="submit" class="gumb gumb--glavni">Pošaljite upit</button>
+            <p class="privola-tekst">Vaše podatke koristimo samo za odgovor na ovaj upit.</p>
+          </section>
         </form>
 
         <div class="upit-hvala" id="upit-hvala" hidden tabindex="-1">
+          <div class="hvala-kvacica" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h2>Hvala, upit je poslan.</h2>
           <p>Javit ćemo se što prije da dogovorimo izmjeru. Ako je hitno, nazovite nas na <a href="tel:+385994404040">099 440 4040</a>.</p>
           <p id="hvala-pregled" hidden><em>Ovo je pregled stranice, pa upit nije stvarno poslan. Na sucasa-design.com stiže na kontakt@sucasa-design.com.</em></p>
@@ -163,39 +191,112 @@
   const forma = document.getElementById('forma-upit');
   const hvala = document.getElementById('upit-hvala');
   const greska = document.getElementById('forma-greska');
+  const koraci = [...forma.querySelectorAll('.korak-forme')];
+  const ukupno = koraci.length;
   const pravaStranica = /(^|\.)sucasa-design\.com$/.test(location.hostname);
+  const bezAnimacije = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MAX = 10 * 1024 * 1024;
+  let tren = 0;
 
   const pokaziHvala = (pregled) => {
     forma.hidden = true;
     hvala.hidden = false;
     document.getElementById('hvala-pregled').hidden = !pregled;
-    hvala.focus();
+    hvala.focus({ preventScroll: true });
+    const r = hvala.getBoundingClientRect();
+    if (r.top < 70 || r.top > innerHeight * 0.6) hvala.scrollIntoView({ behavior: bezAnimacije ? 'auto' : 'smooth', block: 'center' });
   };
 
+  if (new URLSearchParams(location.search).get('poslano') === '1') { pokaziHvala(false); }
+
+  // Korak po korak
+  forma.classList.add('js-koraci');
+  forma.noValidate = true;
+  document.getElementById('koraci-vrh').hidden = false;
+  const ispuna = document.getElementById('koraci-ispuna');
+  const oznaka = document.getElementById('korak-oznaka');
+  const natrag = document.getElementById('koraci-natrag');
+
+  const idi = (n, fokus = true) => {
+    const unatrag = n < tren;
+    koraci.forEach((k, i) => {
+      k.classList.toggle('aktivan', i === n);
+      k.classList.toggle('natrag-smjer', i === n && unatrag);
+    });
+    tren = n;
+    ispuna.style.width = ((n + 1) / ukupno * 100) + '%';
+    oznaka.textContent = 'Korak ' + (n + 1) + ' od ' + ukupno;
+    natrag.style.visibility = n ? 'visible' : 'hidden';
+    if (n === 1) document.getElementById('k2-dalje').hidden = !forma.querySelector('#kada input:checked');
+    if (!fokus) return;
+    koraci[n].querySelector('.korak-pitanje').focus({ preventScroll: true });
+    const r = forma.getBoundingClientRect();
+    if (r.top < 60 || r.top > innerHeight * 0.55) forma.scrollIntoView({ behavior: bezAnimacije ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const zanima = () => [...forma.querySelectorAll('#zanima input:checked')].map(i => i.value);
+
+  const k1nap = document.getElementById('k1-napomena');
+  forma.querySelectorAll('#zanima input').forEach(i => i.addEventListener('change', () => { if (zanima().length) k1nap.hidden = true; }));
+
   const slike = document.getElementById('slike');
+  const opis = document.getElementById('opis');
+  const k3dalje = document.getElementById('k3-dalje');
+  const k3nap = document.getElementById('k3-napomena');
+  const velicina = () => { let s = 0; for (const d of slike.files) s += d.size; return s; };
+  const osvjeziK3 = () => { k3dalje.textContent = (slike.files.length || opis.value.trim()) ? 'Dalje' : 'Preskoči'; };
   slike.addEventListener('change', () => {
     const o = document.getElementById('slike-odabrano');
     const n = slike.files.length;
     o.textContent = n === 1 ? 'Odabrana 1 datoteka: ' + slike.files[0].name : 'Odabrano datoteka: ' + n;
     o.hidden = n === 0;
+    k3nap.hidden = velicina() <= MAX;
+    k3nap.textContent = 'Fotografije su zajedno veće od 10 MB. Odaberite manje fotografija ili ih pošaljite e-mailom na kontakt@sucasa-design.com.';
+    osvjeziK3();
+  });
+  opis.addEventListener('input', osvjeziK3);
+
+  const dalje = () => {
+    if (tren === 0 && !zanima().length) { k1nap.hidden = false; return; }
+    if (tren === 2 && velicina() > MAX) { k3nap.hidden = false; return; }
+    if (tren < ukupno - 1) idi(tren + 1);
+  };
+  forma.querySelectorAll('[data-dalje]').forEach(b => b.addEventListener('click', dalje));
+  natrag.addEventListener('click', () => { if (tren > 0) idi(tren - 1); });
+
+  // Drugi korak: jedan dodir i ide dalje
+  forma.querySelectorAll('#kada input').forEach(i => i.addEventListener('click', () => {
+    setTimeout(() => { if (tren === 1) idi(2); }, bezAnimacije ? 0 : 230);
+  }));
+
+  // Enter u koracima prije zadnjeg ne šalje formu
+  forma.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && tren < ukupno - 1 && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') { e.preventDefault(); dalje(); }
   });
 
-  if (new URLSearchParams(location.search).get('poslano') === '1') pokaziHvala(false);
+  // Dolazak s kategorije (npr. upit.html?za=kuhinja): već označeno, kreće od 2. koraka
+  const za = new URLSearchParams(location.search).get('za');
+  const unaprijed = za && forma.querySelector('#zanima input[data-za="' + CSS.escape(za) + '"]');
+  if (unaprijed) { unaprijed.checked = true; idi(1, false); } else { idi(0, false); }
 
   forma.addEventListener('submit', (e) => {
     greska.hidden = true;
-    const odabrano = [...forma.querySelectorAll('.izbor input:checked')].map(i => i.value);
+    if (tren !== ukupno - 1) { e.preventDefault(); dalje(); return; }
+    const odabrano = zanima();
     document.getElementById('zanima-skupno').value = odabrano.join(', ') || 'nije označeno';
+    const kada = forma.querySelector('#kada input:checked');
+    document.getElementById('naslov-maila').value = 'Novi upit: ' + (odabrano.join(', ') || 'nije označeno') + (kada ? ' – ' + kada.value.toLowerCase() : '');
 
-    const datoteke = document.getElementById('slike').files;
-    let ukupno = 0;
-    for (const d of datoteke) ukupno += d.size;
-    if (ukupno > 10 * 1024 * 1024) {
-      e.preventDefault();
-      greska.textContent = 'Fotografije su zajedno veće od 10 MB. Pošaljite manje fotografija ili ih pošaljite e-mailom na kontakt@sucasa-design.com.';
-      greska.hidden = false;
-      return;
-    }
+    const ime = document.getElementById('ime');
+    const tel = document.getElementById('telefon');
+    const email = document.getElementById('email');
+    let poruka = '', polje = null;
+    if (!ime.value.trim()) { poruka = 'Upišite ime i prezime.'; polje = ime; }
+    else if ((tel.value.match(/\d/g) || []).length < 6) { poruka = 'Upišite broj telefona da vas možemo nazvati.'; polje = tel; }
+    else if (email.value.trim() && !email.checkValidity()) { poruka = 'E-mail adresa nije ispravna – ispravite je ili ostavite polje prazno.'; polje = email; }
+    if (poruka) { e.preventDefault(); greska.textContent = poruka; greska.hidden = false; polje.focus(); return; }
+
+    if (velicina() > MAX) { e.preventDefault(); idi(2); k3nap.hidden = false; return; }
     if (!pravaStranica) { e.preventDefault(); pokaziHvala(true); }
   });
 }

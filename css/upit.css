@@ -1,0 +1,59 @@
+/* Upit: forma korak po korak (jedno pitanje po ekranu) */
+.forma--koraci { scroll-margin-top: 5.5rem; gap: 1.5rem; }
+.korak-forme { display: grid; gap: 1rem; }
+.korak-pitanje { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0; outline: none; }
+.korak-pomoc { margin: -.35rem 0 0; color: var(--siva); font-size: .95rem; }
+
+/* Bez JavaScripta: sve je jedna obična forma */
+.forma:not(.js-koraci) [data-dalje] { display: none; }
+.forma:not(.js-koraci) .korak-forme + .korak-forme { border-top: 1px solid var(--crta); padding-top: 1.5rem; }
+
+/* S JavaScriptom: jedan korak po ekranu */
+.js-koraci .korak-forme { display: none; }
+.js-koraci .korak-forme.aktivan { display: grid; animation: korak-ulaz .28s ease both; }
+.js-koraci .korak-forme.aktivan.natrag-smjer { animation-name: korak-ulaz-natrag; }
+@keyframes korak-ulaz { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes korak-ulaz-natrag { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js-koraci .korak-forme.aktivan { animation: none; } }
+
+.koraci-vrh { display: grid; gap: .75rem; }
+.koraci-vrh[hidden] { display: none; }
+.koraci-traka { height: 5px; background: var(--crta); border-radius: 999px; overflow: hidden; }
+.koraci-traka span { display: block; height: 100%; width: 25%; background: var(--teal); border-radius: 999px; transition: width .35s ease; }
+.koraci-info { display: flex; align-items: center; justify-content: space-between; font-size: .9rem; color: var(--siva); min-height: 1.75rem; }
+.koraci-natrag { all: unset; cursor: pointer; color: var(--teal-tamna); font-weight: 550; padding: .2rem 0; }
+.koraci-natrag:hover { color: var(--tekst); }
+.koraci-natrag:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+/* Pločice za odabir */
+.plocice { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; }
+.plocice--popis { grid-template-columns: minmax(0,1fr); }
+.plocica { position: relative; cursor: pointer; display: block; }
+.plocica--siroka { grid-column: 1 / -1; }
+.plocica input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.plocica span { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3.7rem; height: 100%; box-sizing: border-box; padding: .75rem .9rem .75rem 1rem; border: 1px solid var(--crta); background: var(--pozadina); border-radius: 16px; font-weight: 550; line-height: 1.25; transition: background-color .15s, border-color .15s, color .15s; }
+.plocica span::after { content: ""; flex: none; width: 1.2rem; height: 1.2rem; box-sizing: border-box; border: 1.5px solid #B9BEBC; border-radius: 50%; background: #fff center / .8rem no-repeat; }
+.plocica input[type=checkbox] + span::after { border-radius: 6px; }
+@media (hover: hover) { .plocica:hover span { border-color: #B9BEBC; } }
+.plocica input:checked + span { background: var(--teal-duboka); border-color: var(--teal-duboka); color: #fff; }
+.plocica input:checked + span::after { border-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232A6D74' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
+.plocica input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.korak-napomena { margin: 0; color: #B4441A; font-size: .93rem; }
+.korak-napomena[hidden] { display: none; }
+
+/* Gumbi u koracima */
+.forma--koraci .gumb { min-height: 3.3rem; }
+@media (max-width: 599px) { .forma--koraci .gumb { justify-self: stretch; } }
+.forma--koraci .gumb[data-dalje]::after { content: "→"; margin-left: .15rem; }
+
+.privola-tekst { margin: -.35rem 0 0; font-size: .86rem; color: var(--siva); }
+
+/* Hvala */
+.hvala-kvacica { width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; margin-bottom: 1.25rem; }
+.hvala-kvacica svg { width: 1.8rem; height: 1.8rem; }
+
+/* Skriveni elementi ostaju skriveni i kad imaju display iz drugih pravila */
+.forma[hidden], .upit-hvala[hidden], .forma--koraci .gumb[hidden] { display: none; }
+.upit-hvala h2 + p, #hvala-pregled { margin-top: .85rem; }
+.upit-hvala .akcije { margin-top: 1.5rem; }
