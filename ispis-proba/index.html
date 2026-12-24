@@ -37,7 +37,7 @@ function draw(){
 function job(){
   const d=g.getImageData(0,0,800,400).data,b=new Uint8Array(100*400).fill(255);
   for(let i=0;i<320000;i++)if(d[i*4]<140)b[i>>3]&=~(128>>(i&7));
-  const e=new TextEncoder(),h=e.encode('\r\nSIZE 100 mm,50 mm\r\nGAP 2 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nDENSITY 8\r\nCLS\r\nBITMAP 0,0,100,400,0,'),f=e.encode('\r\nPRINT 1,1\r\n');
+  const e=new TextEncoder(),h=e.encode('\r\nSIZE 100 mm,50 mm\r\nGAP 2 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nSPEED 3\r\nDENSITY 12\r\nCLS\r\nBITMAP 0,0,100,400,0,'),f=e.encode('\r\nPRINT 1,1\r\n');
   const o=new Uint8Array(h.length+b.length+f.length);o.set(h);o.set(b,h.length);o.set(f,h.length+b.length);return o;
 }
 async function open(d){
