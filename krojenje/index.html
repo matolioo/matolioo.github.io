@@ -621,7 +621,7 @@ const polls = new Set();
 function live(path, map, every, ok, bad){
   const s = {path, last: null, next: 0, run: false};
   s.go = async () => {
-    if (s.run) return; s.run = true; s.next = Date.now() + every;
+    if (s.run) return; s.run = true; s.next = Date.now() + (typeof every === 'function' ? every() : every);
     const w = writes;
     try { const rows = await api(path), k = JSON.stringify(rows);
       if (path.startsWith('rez') && (busy || w !== writes)) s.next = 0; // u međuvremenu je nešto prekriženo, čitaj ponovno
@@ -638,9 +638,9 @@ const q$ = encodeURIComponent;
 const makeDb = () => ({
   collection(c){
     const m = c.match(/^projekti\/([^/]+)\/(ploce|model)$/);
-    if (c === 'projekti') return {onSnapshot: (ok, bad) => live('projekti?select=id,data', row, 20000, ok, bad)};
-    if (m) { const x = {onSnapshot: (ok, bad) => live(`${m[2]}?select=id,data&pid=eq.${q$(m[1])}&order=${m[2] === 'ploce' ? 'n' : 'id'}`, row, 60000, ok, bad)}; return {...x, orderBy: () => x}; }
-    return {where: (_, __, pid) => ({onSnapshot: (ok, bad) => live(`rez?select=pid,part,ploca,at&pid=eq.${q$(pid)}&order=part`, r => ({id: r.pid + '~' + r.part, data: () => r}), 6000, ok, bad)})};
+    if (c === 'projekti') return {onSnapshot: (ok, bad) => live('projekti?select=id,data', row, 60000, ok, bad)};
+    if (m) { const x = {onSnapshot: (ok, bad) => live(`${m[2]}?select=id,data&pid=eq.${q$(m[1])}&order=${m[2] === 'ploce' ? 'n' : 'id'}`, row, () => cur === m[1] ? 300000 : 3600000, ok, bad)}; return {...x, orderBy: () => x}; }
+    return {where: (_, __, pid) => ({onSnapshot: (ok, bad) => live(`rez?select=pid,part,ploca,at&pid=eq.${q$(pid)}&order=part`, r => ({id: r.pid + '~' + r.part, data: () => r}), () => cur === pid ? 10000 : 600000, ok, bad)})};
   },
   doc(p){
     const [pid, part] = p.slice(4).split('~');
@@ -655,6 +655,8 @@ $('#lform').addEventListener('submit', async e => {
   try { await auth('password', {email: $('#lmail').value.trim(), password: $('#lpass').value}); location.reload(); }
   catch (x) { $('#lmsg').textContent = x.status === 400 ? 'Mail ili lozinka nisu točni.' : x.status === 429 ? 'Previše pokušaja. Pričekaj malo pa pokušaj ponovno.' : 'Prijava nije uspjela. Provjeri internet.'; b.disabled = false; }
 });
+
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h) polls.forEach(s => { if (s.path.includes('pid=eq.' + q$(h) + '&')) s.next = 0; }); }); // otvoren projekt odmah osvježi
 
 /* ---------- pisač (USB, TSPL) ---------- */
 let dev = null, ep = 0, line = Promise.resolve();
