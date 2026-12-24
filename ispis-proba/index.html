@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>SuCasa – proba pisača</title>
+<style>
+body{font:18px/1.45 system-ui,sans-serif;margin:0;background:#f3f5f5;color:#333}
+main{max-width:640px;margin:0 auto;padding:20px}
+h1{font-size:26px;margin:0 0 16px}
+button{display:block;width:100%;min-height:64px;margin:0 0 12px;border:0;border-radius:12px;font:600 20px system-ui,sans-serif;background:#0a7f86;color:#fff}
+button.b{background:#4d4d4d}button:disabled{opacity:.4}
+#s{padding:14px 16px;border-radius:12px;background:#fff;border:2px solid #ccc;margin:0 0 16px;overflow-wrap:anywhere}
+#s.ok{border-color:#16803c}#s.no{border-color:#c62828}
+canvas{width:100%;background:#fff;border:1px solid #bbb;border-radius:6px}
+small{color:#555}
+</style></head><body><main>
+<h1>Proba pisača naljepnica</h1>
+<div id="s" role="status">Spoji pisač kabelom, upali ga i dodirni „Spoji pisač”.</div>
+<button id="c">1. Spoji pisač</button>
+<button id="p" disabled>2. Ispiši probnu naljepnicu</button>
+<button id="a" class="b">Ne vidim pisač – pokaži sve USB uređaje</button>
+<canvas id="k" width="800" height="400"></canvas>
+<small>Ovako treba izgledati naljepnica, 100 × 50 mm.</small>
+</main><script>
+const $=i=>document.getElementById(i),k=$('k'),g=k.getContext('2d',{willReadFrequently:true});
+let dev=null,ep=0;
+function say(t,c){$('s').textContent=t;$('s').className=c||''}
+function draw(){
+  g.fillStyle='#fff';g.fillRect(0,0,800,400);g.fillStyle='#000';
+  const t=(x,y,s,f,al)=>{g.font=f+' Arial,Roboto,sans-serif';g.textAlign=al||'left';g.fillText(s,x,y)};
+  g.fillRect(16,12,768,34);g.fillStyle='#fff';t(400,37,'ABS 1 mm · W960','bold 24px','center');g.fillStyle='#000';
+  t(36,108,'Bok L','bold 56px');t(764,108,'D1','bold 56px','right');
+  t(400,230,'720 × 560','bold 104px','center');
+  t(36,300,'PROBA: č ć ž š đ','bold 34px');t(764,300,'Komad 1','bold 34px','right');
+  t(36,350,'SuCasa Design','28px');
+  g.lineWidth=3;g.setLineDash([12,8]);g.strokeRect(16,46,768,340);g.setLineDash([]);
+}
+function job(){
+  const d=g.getImageData(0,0,800,400).data,b=new Uint8Array(100*400).fill(255);
+  for(let i=0;i<320000;i++)if(d[i*4]<140)b[i>>3]&=~(128>>(i&7));
+  const e=new TextEncoder(),h=e.encode('\r\nSIZE 100 mm,50 mm\r\nGAP 2 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nDENSITY 8\r\nCLS\r\nBITMAP 0,0,100,400,0,'),f=e.encode('\r\nPRINT 1,1\r\n');
+  const o=new Uint8Array(h.length+b.length+f.length);o.set(h);o.set(b,h.length);o.set(f,h.length+b.length);return o;
+}
+async function open(d){
+  await d.open();if(!d.configuration)await d.selectConfiguration(1);
+  const all=[];
+  for(const i of d.configuration.interfaces)for(const a of i.alternates){
+    const x=a.endpoints.find(e=>e.direction==='out'&&e.type==='bulk');if(x)all.push({i,a,x});}
+  const m=all.find(o=>o.a.interfaceClass===7)||all[0];
+  if(!m)throw Error('ovaj uređaj nije pisač');
+  await d.claimInterface(m.i.interfaceNumber);
+  if(m.a.alternateSetting)await d.selectAlternateInterface(m.i.interfaceNumber,m.a.alternateSetting);
+  dev=d;ep=m.x.endpointNumber;$('p').disabled=false;
+  say('Pisač je spojen: '+(d.productName||'USB pisač')+'. Dodirni „Ispiši probnu naljepnicu”.','ok');
+}
+function err(x){say(x.name==='NotFoundError'?'Pisač nije odabran. Ako je popis bio prazan, provjeri kabel i je li pisač upaljen.':'Nije uspjelo. Slikaj ovu poruku: '+x.name+' – '+x.message,'no')}
+async function pick(f){try{await open(await navigator.usb.requestDevice({filters:f}))}catch(x){err(x)}}
+$('c').onclick=()=>pick([{classCode:7}]);$('a').onclick=()=>pick([]);
+$('p').onclick=async()=>{
+  $('p').disabled=true;say('Šaljem naljepnicu…');
+  try{const j=job();for(let i=0;i<j.length;i+=4096){const r=await dev.transferOut(ep,j.slice(i,i+4096));if(r.status!=='ok')throw Error('USB '+r.status)}
+    say('Poslano. Je li naljepnica izašla?','ok')}catch(x){err(x)}
+  $('p').disabled=!dev;
+};
+draw();
+if(!navigator.usb){say('Ovaj preglednik ne može do pisača. Otvori stranicu u Chromeu na tabletu (ne na iPhoneu).','no');$('c').disabled=$('a').disabled=true}
+else{navigator.usb.addEventListener('disconnect',e=>{if(e.device===dev){dev=null;$('p').disabled=true;say('Pisač je odspojen.','no')}});
+  navigator.usb.getDevices().then(l=>{if(l[0])open(l[0]).catch(err)})}
+</script></body></html>

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuCasa Krojenje</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#0D9CA4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#0D9CA4;--deep:light-dark(#0a7c83,#0a6a70);--org:#FE8C12;--bg:light-dark(#ffffff,#0d1718);--card:light-dark(#f3f7f7,#152325);--line:light-dark(#d9e3e4,#26393c);--ink:light-dark(#232829,#edf3f3);--mut:light-dark(#4D4D4D,#a7b5b6);--cut:#0D9CA4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.scroll{overflow-x:auto}
+.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:60px;position:sticky;top:0;z-index:5}
+.top .back{width:44px;height:44px;border-radius:10px;font-size:26px;line-height:1;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.brand{display:flex;align-items:baseline;gap:8px;flex:1;white-space:nowrap;overflow:hidden}
+.brand b{font-size:21px;letter-spacing:.01em}
+.brand span{font-size:17px;opacity:.85}
+.top #prn{background:#ffffff29;border-radius:10px;padding:0 14px;font-weight:700;white-space:nowrap}.top #prn.off{background:var(--org);color:#1d1205}
+</style>
+<header class="top">
+  <button class="back" id="back" hidden aria-label="Natrag na projekte">‹</button>
+  <div class="brand"><b>SuCasa</b><span id="crumb">Krojenje</span></div>
+  <button id="prn" hidden></button>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 90px}
+.home h1{font-size:clamp(34px,6vw,50px);color:var(--deep)}
+.home .sub{color:var(--mut);margin:6px 0 20px;font-size:17px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.pcard{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pcard h2{font-size:26px}
+.pcard .meta{color:var(--mut);font-size:15px;margin:4px 0 12px}
+.pcard .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-size:14px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.prow{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:15px;color:var(--mut)}
+.prow b{font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--ink)}
+.done-tag{color:var(--deep);font-weight:700}
+.state{padding:30px 0;color:var(--mut);font-size:17px}
+</style>
+<main class="wrap home" id="home">
+  <h1>Krojenje</h1>
+  <p class="sub">Projekti koji čekaju rezanje. Dodirni projekt da otvoriš ploče.</p>
+  <div class="plist" id="plist"></div>
+  <p class="state" id="hstate">Učitavam krojne liste…</p>
+</main>
+
+<style>
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+.phead h1{font-size:clamp(30px,5vw,46px)}
+.phead .note{color:var(--mut);font-size:14px;margin-top:4px}
+.tonotes{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px;font-weight:600;color:var(--deep)}
+.stats{display:flex;gap:22px}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,5vw,48px);line-height:1;color:var(--deep)}
+.stat b em{font-style:normal;color:var(--org)}
+.stat span{font-size:14px;color:var(--mut)}
+.pbar{margin-bottom:14px}
+.boards{display:flex;gap:8px;padding-bottom:6px;margin-bottom:12px}
+.bchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);line-height:1.2}
+.bchip b{font-size:17px}
+.bchip small{font-size:13px;color:var(--mut)}
+.bchip[aria-current=true]{border-color:var(--org)}
+.bchip.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.bchip.ok small{color:#e6fbfc}
+</style>
+<main class="wrap" id="proj" hidden>
+  <div class="phead">
+    <div><h1 id="pname"></h1><div class="note" id="pnote"></div><button class="tonotes" id="tonotes" hidden>Napomene i okovi ↓</button> <button class="open3" id="open3" hidden>3D nacrt</button></div>
+    <div class="stats">
+      <div class="stat"><b id="sboard"></b><span>ploča iskrojeno</span></div>
+      <div class="stat"><b id="sleft"></b><span>komada ostalo</span></div>
+    </div>
+  </div>
+  <div class="bar pbar"><i id="pbar" style="width:0"></i></div>
+  <div class="boards scroll" id="boards" role="tablist" aria-label="Ploče"></div>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:880px){.work{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cap{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin:0 4px 8px}
+.cap b{color:var(--ink)}
+.cap .nap{flex-basis:100%;background:var(--org);color:#1d1205;font-weight:700;border-radius:8px;padding:4px 10px}
+#svg{display:block;margin:0 auto;width:100%;max-height:calc(100dvh - 250px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#svg .pt{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:8px 4px 0}
+.legend i{display:inline-block;width:18px;height:10px;vertical-align:middle;margin-right:5px;border-radius:2px}
+</style>
+  <div class="work">
+    <section class="sheet">
+      <div class="cap" id="cap"></div>
+      <svg id="svg" role="img" aria-label="Raspored kroja ploče"></svg>
+      <div class="legend">
+        <span><i style="background:#4D4D4D;height:5px"></i>kant</span>
+        <span><i style="background:var(--cut)"></i>izrezano</span>
+        <span><i style="background:transparent;border:3px solid var(--org)"></i>odabrano</span>
+      </div>
+    </section>
+
+<style>
+.side{display:grid;gap:14px;position:sticky;top:76px}
+@media(max-width:880px){.side{position:static}}
+.done-box{background:var(--teal);color:#fff;border-radius:14px;padding:16px 18px}
+.done-box h3{font-size:24px;margin-bottom:8px}
+.done-box button{background:#fff;color:#075e63;font-weight:700;border-radius:10px;padding:0 18px}
+.hint{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;color:var(--mut)}
+.hint b{color:var(--ink)}
+.lwrap{container-type:inline-size}
+.label{position:relative;aspect-ratio:2/1;background:#fff;color:#000;box-shadow:0 0 0 1px #0002,0 6px 18px #0002;font-family:Barlow,sans-serif;line-height:1.1;overflow:hidden}
+.label .e{position:absolute;display:flex;align-items:center;justify-content:center;font-size:3cqw;font-weight:700;white-space:nowrap;overflow:hidden;background:#000;color:#fff;letter-spacing:.02em}
+.label .e.t{top:0;left:0;right:0;height:4.6cqw}.label .e.b{bottom:0;left:0;right:0;height:4.6cqw}
+.label .e.l,.label .e.r{top:0;bottom:0;width:4.6cqw;writing-mode:vertical-rl}
+.label .e.l{left:0;transform:rotate(180deg)}.label .e.r{right:0}
+.label .o{position:absolute;border:0 dashed #000}
+.label .o.t{top:.8cqw;left:.8cqw;right:.8cqw;border-top-width:.4cqw}.label .o.b{bottom:.8cqw;left:.8cqw;right:.8cqw;border-bottom-width:.4cqw}
+.label .o.l{left:.8cqw;top:.8cqw;bottom:.8cqw;border-left-width:.4cqw}.label .o.r{right:.8cqw;top:.8cqw;bottom:.8cqw;border-right-width:.4cqw}
+.label .bd{position:absolute;inset:5.2cqw 6cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;white-space:nowrap}
+.label .nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.12}
+.label .el{font-weight:600;line-height:1.1}
+.label .mj{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.86}
+.label .cu{font-weight:700;line-height:1.15}
+.label .mt{font-size:3.1cqw;line-height:1.15}
+.label .no,.label .rt{position:absolute;top:6.2cqw}
+.label .no{left:6.6cqw;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:8cqw;line-height:.95;text-align:center}
+.label .no small{display:block;font:500 2.5cqw/1.1 Barlow,sans-serif}
+.label .rt{right:6.6cqw;display:flex;flex-direction:column;align-items:center;gap:.7cqw;font-size:3cqw;font-weight:700}
+.label .tag{background:#000;color:#fff;padding:.1cqw 1.6cqw;font-size:3.2cqw}
+.label .gr{display:flex;align-items:center;gap:.7cqw}.label .gr b{font-size:4.6cqw;line-height:1}
+.acts{display:grid;gap:8px}
+.btn{border-radius:12px;padding:0 18px;font-weight:700;font-size:17px;text-align:center}
+.btn.pri{background:var(--org);color:#1d1205}
+.btn.sec{background:var(--card);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.small{font-size:13px;color:var(--mut);margin:0}
+</style>
+    <aside class="side">
+      <div class="done-box" id="donebox" hidden></div>
+      <div class="hint" id="hint"><b>Dodirni komad kad ga odrežeš.</b><br>Prekriži se na crtežu, a ovdje se pokaže njegova naljepnica. Ploča se sama označi kad su svi komadi gotovi.</div>
+      <div id="lab" hidden></div>
+      <div class="acts" id="acts" hidden>
+        <button class="btn pri" id="print" disabled>Ispiši naljepnicu</button>
+        <button class="btn sec" id="in3" hidden>Pokaži u 3D</button>
+        <button class="btn sec" id="toggle"></button>
+      </div>
+    </aside>
+  </div>
+
+<style>
+.parts{margin-top:22px}
+.parts h3{font-size:22px;margin-bottom:8px}
+.plines{display:grid;gap:6px}
+.pl{display:grid;grid-template-columns:40px 56px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:start;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.pl .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-weight:700;color:#fff}
+.pl.cut .ck{background:var(--teal);border-color:var(--teal)}
+.pl .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px}
+.pl .t{line-height:1.2}
+.pl .t small{display:block;color:var(--mut);font-size:13px}
+.pl .d{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:600;white-space:nowrap;text-align:end}
+.pl .d small{display:block;font-family:Barlow,sans-serif;font-size:12px;color:var(--mut);font-weight:500}
+.pl.cut .t,.pl.cut .d{text-decoration:line-through;opacity:.55}
+.pl.sel{border-color:var(--org);box-shadow:inset 0 0 0 2px var(--org)}
+@media(max-width:420px){.pl{grid-template-columns:32px 44px minmax(0,1fr) auto;gap:8px;padding:6px 8px}}
+</style>
+  <section class="parts">
+    <h3 id="ptitle">Komadi na ploči</h3>
+    <div class="plines" id="plines"></div>
+  </section>
+
+<style>
+.time{margin-top:28px;border-top:3px solid var(--teal);padding-top:16px}
+.time h3{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.time h3 small{font-size:14px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.tst{display:flex;flex-wrap:wrap;gap:12px 32px;margin:12px 0 16px}
+.tst b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(30px,4.5vw,42px);line-height:1;color:var(--deep)}
+.tst span{font-size:14px;color:var(--mut)}
+.trows{display:grid;gap:6px}
+.tr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:15px}
+.tr .nm b{display:block}.tr .nm small{color:var(--mut);font-size:13px}
+.tr .br{height:14px;border-radius:99px;background:var(--line);overflow:hidden}.tr .br i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.tr .v{text-align:end;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;line-height:1.1}
+.tr .v small{display:block;font-family:Barlow,sans-serif;font-weight:500;font-size:12px;color:var(--mut)}
+.th{margin:12px 0 6px;font-size:16px}.od{font:700 24px 'Barlow Condensed',sans-serif;color:var(--deep)}
+.tnote{font-size:13px;color:var(--mut);margin:12px 0 0}
+@media(max-width:480px){.tr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 80px;gap:8px}}
+</style>
+<style>
+.notes{margin-top:28px;border-top:3px solid var(--org);padding-top:16px}
+.notes h3{font-size:24px}
+.ng{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ng.mon{border-color:var(--org);box-shadow:inset 4px 0 0 var(--org)}
+.ng h4{margin:0 0 6px;font-size:18px}
+.ng ul{margin:0;padding-left:20px}.ng li{margin:5px 0}
+</style>
+  <section class="notes" id="napomene" hidden>
+    <h3>Napomene i okovi</h3>
+    <div id="nlist"></div>
+  </section>
+  <section class="time" id="vrijeme" hidden>
+    <h3>Vrijeme rada <small>vidiš samo ti</small></h3>
+    <h4 class="th">Od prvog do zadnjeg komada, po danu</h4><div class="trows" id="tdani"></div>
+    <div class="tst" id="tst"></div>
+    <div class="trows" id="trows"></div>
+    <p class="tnote" id="tnote"></p>
+  </section>
+</main>
+
+<style>
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2a2b;color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px #0004;z-index:30;max-width:calc(100% - 24px)}
+.toast button{color:var(--org);font-weight:700;padding:0 12px}
+</style>
+<style>
+#v3[hidden]{display:none}
+#v3{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(320px,27vw,560px);font-size:clamp(16px,1.05vw,24px)}
+.v3top{grid-column:1/-1;background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.v3top b{font-size:1.35em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3top button{background:#ffffff29;border-radius:10px;padding:0 14px;font-weight:700}
+.v3st{position:relative;overflow:hidden;background:light-dark(#e6f2f2,#1d2729)}
+.v3st canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.v3msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);pointer-events:none}
+.v3lb{position:absolute;left:0;top:0;background:#0a6a70;color:#fff;font-weight:700;border-radius:6px;padding:.05em .45em;white-space:nowrap;pointer-events:none;font-size:.95em}
+.v3side{display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.v3inf,.v3c{flex:none}
+.v3inf{padding:12px 16px;border-bottom:3px solid var(--org);min-height:6.2em}
+.v3inf b{display:block;font-size:1.25em;line-height:1.15}.v3inf strong{display:block;font:700 1.9em/1.15 "Barlow Condensed",sans-serif;color:var(--deep)}.v3inf span{color:var(--mut)}
+.v3c{padding:12px 16px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.v3g{display:flex;flex-wrap:wrap;gap:6px}
+.v3g button{border:1.5px solid var(--line);border-radius:9px;padding:0 .7em;font-weight:600;background:var(--bg)}
+.v3g button[aria-pressed=true]{background:light-dark(#0a7c83,#0a6a70);border-color:transparent;color:#fff}
+.v3c label{display:flex;align-items:center;gap:10px;font-weight:600}.v3c input{flex:1;height:44px;accent-color:var(--teal)}
+.v3l{overflow:auto;flex:1;padding:10px 16px 24px}
+.v3l h3{font-size:1.15em;margin:4px 0 8px}
+.v3l button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;text-align:start;padding:.3em .7em;margin-bottom:5px;border:1px solid var(--line);border-radius:9px;background:var(--card);line-height:1.2}
+.v3l button span{font:600 1.15em "Barlow Condensed",sans-serif;white-space:nowrap}
+.v3l button[aria-pressed=true]{border-color:var(--org);box-shadow:inset 0 0 0 2px var(--org)}
+.open3{background:var(--org);color:#1d1205;font-weight:700;border-radius:10px;padding:0 16px;margin-top:8px;font-size:17px}
+@media(max-width:800px),(max-aspect-ratio:1/1){#v3{grid-template:auto minmax(0,1fr) minmax(0,46%)/minmax(0,1fr)}.v3side{border-left:0;overflow:auto}.v3l{overflow:visible;flex:none}.v3inf{min-height:0;padding-block:8px;position:sticky;top:0;background:var(--bg);z-index:1}#v3f{display:none}.v3top b{font-size:1.1em}}
+</style>
+<div id="v3" role="dialog" aria-label="3D nacrt" hidden>
+  <div class="v3top"><button id="v3x" aria-label="Zatvori 3D">‹ Natrag</button><b id="v3t"></b><button id="v3f">Cijeli ekran</button></div>
+  <div class="v3st" id="v3s"><div class="v3msg" id="v3m">Učitavam 3D…</div></div>
+  <div class="v3side">
+    <div class="v3inf" id="v3i" aria-live="polite"></div>
+    <div class="v3c">
+      <div class="v3g" id="v3d" role="group" aria-label="Vrata"><button data-f="0" aria-pressed="true">Vrata</button><button data-f="1" aria-pressed="false">Prozirna</button><button data-f="2" aria-pressed="false">Bez vrata</button></div>
+      <div class="v3g" id="v3v" role="group" aria-label="Pogled"><button data-v="-.6,.3">Koso</button><button data-v="0,0">Sprijeda</button><button data-v="2.6,.3">Straga</button><button data-v="0,1.55">Odozgo</button></div>
+      <label for="v3e">Rastavi<input id="v3e" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <div class="v3l" id="v3l"></div>
+  </div>
+</div>
+
+<style>
+#login{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+#lform{width:100%;max-width:380px;display:grid;gap:12px}#lform h1{font-size:36px;color:var(--deep)}
+#lform label{font-weight:600;display:grid;gap:4px}#lform input{font:inherit;min-height:52px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+#lform button{min-height:56px}#lmsg{margin:0;min-height:1.5em}
+</style>
+<div id="login" hidden><form id="lform">
+  <h1>SuCasa Krojenje</h1>
+  <label>Mail<input id="lmail" type="email" autocomplete="username" required></label>
+  <label>Lozinka<input id="lpass" type="password" autocomplete="current-password" required></label>
+  <button class="btn pri" id="lbtn">Prijavi se</button><p id="lmsg" role="status"></p>
+</form></div>
+
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="tbtn" hidden>Poništi</button></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => Number.isFinite(+v) ? +v : 0;
+const hex = v => /^#[0-9a-f]{6}$/i.test(String(v)) ? v : '#eeeeea';
+const okId = v => /^[A-Za-z0-9_-]{1,80}$/.test(String(v));
+const KANT = ['L1','L2','W1','W2'];
+
+let db = null, projects = [], loaded = false;
+const cuts = new Map(), cutSubs = new Map(), boardsBy = new Map(), boardSubs = new Map();
+let cur = null, curBoard = 0, sel = null, readOnly = false, lastDone = new Set();
+
+/* ---------- helpers ---------- */
+const dec = v => num(v).toLocaleString('hr-HR', {maximumFractionDigits: 2});
+// kant: ["L1", ...] or [{s:"L1", vrsta:"ABS", d:2, dekor:"H1145 ST10"}, ...] -> [{s, d, txt}]
+const kantOf = p => (Array.isArray(p.kant) ? p.kant : []).map(k => {
+  if (typeof k === 'string') return {s: k, d: 0, txt: ''};
+  if (!k || typeof k !== 'object') return null;
+  const parts = [[k.vrsta, k.d != null ? dec(k.d) + ' mm' : ''].filter(Boolean).join(' '), k.dekor].filter(Boolean);
+  return {s: k.s, d: num(k.d), txt: parts.join(' · ')};
+}).filter(k => k && KANT.includes(k.s));
+const sidesOf = p => kantOf(p).map(k => k.s);
+const cutMap = pid => cuts.get(pid) || new Map();
+const boardsOf = pid => boardsBy.get(pid) || [];
+const partsOf = b => Array.isArray(b.dijelovi) ? b.dijelovi.filter(p => p && okId(p.id)) : [];
+const free = b => !!(b && b.bezRasporeda);
+const bname = b => free(b) ? String(b.naziv || 'Bez rasporeda') : 'Ploča ' + num(b.n);
+const boardDone = (pid, b) => { const c = cutMap(pid), ps = partsOf(b); return ps.length > 0 && ps.every(p => c.has(p.id)); };
+const fmt = n => num(n).toLocaleString('hr-HR');
+let owner = false;
+const PAUZA = 30 * 60 * 1000; // a gap longer than this between two cuts counts as a break
+const dur = ms => { const m = Math.round(ms / 60000); if (ms < 60000) return ms > 0 ? Math.round(ms / 1000) + ' s' : '0 min'; return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+const when = t => { const d = new Date(t); return `${d.getDate()}. ${d.getMonth() + 1}. u ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+// each cut gets the time since the previous cut in the project (if not a break); returns per-part durations
+function cutTimes(pid){
+  const list = [...cutMap(pid).values()].filter(v => Number.isFinite(+v.at) && !v.pending).sort((a, z) => a.at - z.at);
+  const per = new Map(); let total = 0;
+  list.forEach((v, i) => { const g = i ? v.at - list[i - 1].at : 0; const t = g > 0 && g <= PAUZA ? g : 0; per.set(v.part, t); total += t; });
+  return {per, total, first: list[0]?.at, last: list[list.length - 1]?.at, n: list.length};
+}
+
+let tTimer = null, tUndo = null;
+function toast(msg, undo){
+  $('#tmsg').textContent = msg; $('#toast').hidden = false;
+  tUndo = undo || null; $('#tbtn').hidden = !undo;
+  clearTimeout(tTimer); tTimer = setTimeout(() => { $('#toast').hidden = true; tUndo = null; }, undo ? 6000 : 3500);
+}
+$('#tbtn').addEventListener('click', () => { const u = tUndo; $('#toast').hidden = true; tUndo = null; if (u) u(); });
+
+/* ---------- home ---------- */
+function renderHome(){
+  const list = [...projects].map(p => {
+    const total = num(p.brojKomada), done = cutMap(p.id).size;
+    return {...p, total, done: Math.min(done, total), fin: p.samo3d === true || (total > 0 && done >= total)};
+  }).sort((a, b) => (a.fin - b.fin) || (num(b.stvoreno) - num(a.stvoreno)));
+  $('#plist').innerHTML = list.map(p => {
+    const pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    const mats = (Array.isArray(p.materijali) ? p.materijali : []).map(m =>
+      `<span class="chip">${esc(m.dekor)} · ${esc(num(m.debljina))} mm · ${esc(num(m.ploca))} pl.</span>`).join('');
+    return `<button class="pcard" data-p="${esc(p.id)}">
+      <h2>${esc(p.kupac || p.naziv || p.id)}</h2>
+      <div class="meta">${p.samo3d ? esc(p.kupac ? p.naziv || '' : '') + (p.opis ? ' · ' + esc(p.opis) : '') + '</div><span class="chip">3D nacrt</span></button>' : `${p.kupac && p.naziv ? esc(p.naziv) + ' · ' : ''}${esc(num(p.brojPloca))} ploča · ${esc(p.total)} komada${p.opis ? ' · ' + esc(p.opis) : ''}</div>
+      <div class="chips">${p.ima3d ? '<span class="chip">3D nacrt</span>' : ''}${mats}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="prow">${p.fin ? '<span class="done-tag">Iskrojeno ✓</span>' : `<span>izrezano</span>`}<span><b>${esc(p.done)}</b> / ${esc(p.total)}</span></div>
+      ${owner && cutTimes(p.id).n ? `<div class="prow"><span>vrijeme rezanja</span><span><b>${esc(dur(cutTimes(p.id).total))}</b></span></div>` : ''}
+    </button>`}`;
+  }).join('');
+  if (loaded) $('#hstate').textContent = list.length ? '' : 'Trenutno nema projekata za krojenje.';
+  $('#hstate').hidden = loaded && list.length > 0;
+}
+$('#plist').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (b && okId(b.dataset.p)) location.hash = b.dataset.p + (projects.find(p => p.id === b.dataset.p)?.samo3d ? '--3d' : '');
+});
+
+/* ---------- project ---------- */
+function subscribeCuts(pid){
+  if (cutSubs.has(pid) || cutSubs.size >= 40) return;
+  const un = db.collection('rez').where('pid', '==', pid).onSnapshot(snap => {
+    const m = new Map();
+    snap.docs.forEach(d => { const v = d.data() || {}; if (okId(v.part)) m.set(v.part, {ref: d.id, ...v}); });
+    cuts.set(pid, m); renderHome(); if (cur === pid) renderProject();
+  }, () => {});
+  cutSubs.set(pid, un);
+}
+function subscribeBoards(pid){
+  if (boardSubs.has(pid)) return;
+  const un = db.collection('projekti/' + pid + '/ploce').orderBy('n').onSnapshot(snap => {
+    boardsBy.set(pid, snap.docs.map(d => ({id: d.id, ...d.data()})));
+    if (cur === pid) { if (!(curBoard >= 0 && curBoard < boardsOf(pid).length)) curBoard = firstOpen(pid); renderProject(); }
+  }, () => { if (cur === pid) $('#cap').textContent = 'Ploče se ne mogu učitati.'; });
+  boardSubs.set(pid, un);
+}
+function firstOpen(pid){ const bs = boardsOf(pid); const i = bs.findIndex(b => !boardDone(pid, b)); return i < 0 ? 0 : i; }
+
+function openProject(pid){
+  const fresh = cur !== pid;
+  if (fresh) { cur = pid; sel = null; curBoard = -1; lastDone = new Set(); }
+  subscribeCuts(pid); subscribeBoards(pid);
+  if (curBoard < 0 && boardsOf(pid).length) curBoard = firstOpen(pid);
+  $('#home').hidden = true; $('#proj').hidden = false; $('#back').hidden = false;
+  renderProject(); if (fresh) scrollTo(0, 0);
+}
+
+function edgeLines(x, y, w, h, rot, ks, inset, sw, col){
+  const L = rot ? {L1:[x,y+inset,x+w,y+inset], L2:[x,y+h-inset,x+w,y+h-inset], W1:[x+inset,y,x+inset,y+h], W2:[x+w-inset,y,x+w-inset,y+h]}
+                : {L1:[x+inset,y,x+inset,y+h], L2:[x+w-inset,y,x+w-inset,y+h], W1:[x,y+inset,x+w,y+inset], W2:[x,y+h-inset,x+w,y+h-inset]};
+  return ks.map(k => { const [a,b,c,d] = L[k]; return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${sw}" stroke-linecap="square"/>`; }).join('');
+}
+
+function renderProject(){
+  const p = projects.find(x => x.id === cur);
+  if (!p) return;
+  const bs = boardsOf(cur), c = cutMap(cur);
+  $('#crumb').textContent = 'Krojenje · ' + (p.kupac || p.naziv || '');
+  $('#pname').textContent = p.kupac || p.naziv || p.id;
+  $('#pnote').textContent = [p.kupac ? p.naziv : '', p.opis].filter(Boolean).join(' · ');
+  $('#open3').hidden = !p.ima3d;
+  const total = bs.length ? bs.reduce((s, b) => s + partsOf(b).length, 0) : num(p.brojKomada);
+  const doneParts = bs.length ? bs.reduce((s, b) => s + partsOf(b).filter(x => c.has(x.id)).length, 0) : c.size;
+  const real = bs.filter(b => !free(b)), doneBoards = real.filter(b => boardDone(cur, b)).length;
+  $('#sboard').innerHTML = `<em>${esc(doneBoards)}</em>/${esc(real.length || num(p.brojPloca))}`;
+  $('#sleft').textContent = Math.max(0, total - doneParts);
+  $('#pbar').style.width = (total ? doneParts / total * 100 : 0) + '%';
+
+  $('#boards').innerHTML = bs.map((b, i) => {
+    const ps = partsOf(b), d = ps.filter(x => c.has(x.id)).length, ok = boardDone(cur, b);
+    return `<button class="bchip${ok ? ' ok' : ''}" role="tab" data-b="${i}" aria-current="${i === curBoard}">
+      <b>${esc(bname(b))}${ok ? ' ✓' : ''}</b><small>${esc(b.dekor)} · ${ok ? (free(b) ? 'gotovo' : 'iskrojena') : d + '/' + ps.length}</small></button>`;
+  }).join('');
+
+  const b = bs[curBoard];
+  if (!b) { $('#svg').innerHTML = ''; $('#cap').textContent = bs.length ? '' : 'Učitavam ploče…'; $('#plines').innerHTML = ''; renderSide(null, null); return; }
+  const W = num(b.sirina) || 2070, H = num(b.visina) || 2800, tr = num(b.obrub);
+  $('#cap').innerHTML = `<span><b>${esc(bname(b))}</b> · ${esc(b.dekor)} ${esc(b.opis || '')} · ${esc(num(b.debljina))} mm</span>
+    ${free(b) ? '<span>nisu na rasporedu ploče</span>' : `<span>${esc(fmt(H))} × ${esc(fmt(W))} mm</span><span>prvi rez ${esc(b.prviRez || 'okomito')}</span>
+    <span>obrub ${esc(tr)} mm · rez ${esc(num(b.rez))} mm</span>`}${b.vlakno ? '<span><b>god ↕</b></span>' : ''}
+    ${b.napomena ? `<span class="nap">Napomena: ${esc(b.napomena)}</span>` : ''}`;
+  const svg = $('#svg');
+  svg.style.display = free(b) ? 'none' : ''; document.querySelector('.legend').style.display = free(b) ? 'none' : '';
+  svg.setAttribute('viewBox', `-20 -20 ${W + 40} ${H + 40}`);
+  const ps = partsOf(b);
+  const bn = parseInt(hex(b.boja).slice(1), 16), dark = (0.299 * (bn >> 16) + 0.587 * ((bn >> 8) & 255) + 0.114 * (bn & 255)) / 255 < 0.45;
+  const ink = dark ? '#ffffff' : '#1b1b1b', ink2 = dark ? '#eeeeee' : '#333333', kcol = dark ? '#e6e6e6' : '#4D4D4D';
+  let s = `<defs><pattern id="hz" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="40" stroke="#00000022" stroke-width="10"/></pattern></defs>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="${hex(b.boja)}" stroke="#4D4D4D" stroke-width="6"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#hz)"/>`;
+  for (const q of free(b) ? [] : ps) {
+    const x = num(q.x), y = num(q.y), w = num(q.w), h = num(q.h), isCut = c.has(q.id), isSel = sel === q.id;
+    const cx = x + w / 2, cy = y + h / 2;
+    const nm = String(q.naziv ?? ''), dm = `${num(q.d)} × ${num(q.s)}`;
+    let fs = Math.max(36, Math.min(210, Math.min(w, h) * 0.4));
+    const nfs = Math.max(30, Math.min(84, (w - 30) / (nm.length * 0.56 || 1)));
+    const dfs = Math.max(30, Math.min(80, (w - 30) / (dm.length * 0.5)));
+    let big = w >= 260;
+    if (big) { fs = Math.min(fs, (h - 40 - nfs - dfs * 1.1) / 0.9); big = fs >= 60; if (!big) fs = Math.max(36, Math.min(210, Math.min(w, h) * 0.4)); }
+    const y0 = cy - (fs * 0.9 + nfs + dfs * 1.1) / 2;
+    s += `<g class="pt" data-id="${esc(q.id)}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${hex(b.boja)}" stroke="${dark ? '#d8d8d8' : '#2b2b2b'}" stroke-width="4"/>
+      ${edgeLines(x, y, w, h, num(q.rot), sidesOf(q), 9, 18, kcol)}
+      ${isCut ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0D9CA4" fill-opacity=".62"/>
+        <path d="M${x + 14} ${y + 14}L${x + w - 14} ${y + h - 14}M${x + w - 14} ${y + 14}L${x + 14} ${y + h - 14}" stroke="#fff" stroke-width="10" stroke-opacity=".75"/>` : ''}
+      <text x="${cx}" y="${big ? y0 + fs * 0.45 : cy}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${fs}" fill="${isCut ? '#fff' : ink}">${esc(num(q.br))}</text>
+      ${big ? `<text x="${cx}" y="${y0 + fs * 0.9 + nfs * 0.85}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="${nfs}" fill="${isCut ? '#fff' : ink}">${esc(nm)}</text>
+      <text x="${cx}" y="${y0 + fs * 0.9 + nfs + dfs * 1.0}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${dfs}" fill="${isCut ? '#fff' : ink2}">${esc(dm)}</text>` : ''}
+      ${isSel ? `<rect x="${x + 8}" y="${y + 8}" width="${Math.max(0, w - 16)}" height="${Math.max(0, h - 16)}" fill="none" stroke="#FE8C12" stroke-width="16"/>` : ''}
+    </g>`;
+  }
+  svg.innerHTML = s;
+
+  $('#ptitle').textContent = `${free(b) ? bname(b) : 'Komadi na ploči ' + num(b.n)} (${ps.filter(x => c.has(x.id)).length}/${ps.length})`;
+  $('#plines').innerHTML = [...ps].sort((a, z) => num(a.br) - num(z.br)).map(q => {
+    const k = kantOf(q), th = [...new Set(k.map(x => x.d).filter(Boolean))].map(dec);
+    return `<button class="pl${c.has(q.id) ? ' cut' : ''}${sel === q.id ? ' sel' : ''}" data-id="${esc(q.id)}">
+      <span class="ck">${c.has(q.id) ? '✓' : ''}</span><span class="n">${esc(num(q.br))}</span>
+      <span class="t">${esc(q.naziv)}<small>${esc([q.korpus, q.element].filter(Boolean).join(' · '))}</small></span>
+      <span class="d">${esc(num(q.d))} × ${esc(num(q.s))}<small>${k.length ? 'kant ' + esc(k.map(x => x.s).join(' ')) + (th.length ? ' · ' + esc(th.join('/')) + ' mm' : '') : (Array.isArray(q.kant) ? 'bez kanta' : '')}</small></span></button>`;
+  }).join('');
+
+  // board / project completion
+  const nowDone = new Set(bs.filter(x => boardDone(cur, x)).map(x => x.id));
+  const fin = bs.length > 0 && nowDone.size === bs.length;
+  const box = $('#donebox');
+  if (fin) {
+    box.hidden = false; box.innerHTML = `<h3>Cijeli projekt iskrojen ✓</h3><p style="margin:0">Sve ploče su gotove.</p>`;
+  } else if (boardDone(cur, b)) {
+    const nx = bs.findIndex(x => !boardDone(cur, x));
+    box.hidden = false;
+    box.innerHTML = `<h3>${esc(bname(b))} ${free(b) ? 'gotovo' : 'iskrojena'} ✓</h3>${nx >= 0 ? `<button data-next="${nx}">Sljedeće: ${esc(bname(bs[nx]))} →</button>` : ''}`;
+  } else box.hidden = true;
+  lastDone = nowDone;
+  renderNotes(p);
+  renderTime(bs);
+  const part = ps.find(q => q.id === sel) || null;
+  renderSide(b, part);
+}
+
+function renderNotes(p){
+  const groups = [['Za montažu', p.napomeneMontaza, 'mon'], ['Za proizvodnju', p.napomeneProizvodnja, ''], ['Okovi i oprema', p.okovi, '']]
+    .map(([t, l, c]) => [t, Array.isArray(l) ? l.filter(x => typeof x === 'string' && x.trim()) : [], c]).filter(([, l]) => l.length);
+  $('#napomene').hidden = !groups.length; $('#tonotes').hidden = !groups.length;
+  $('#nlist').innerHTML = groups.map(([t, l, c]) => `<div class="ng ${c}"><h4>${esc(t)}</h4><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+$('#tonotes').addEventListener('click', () => $('#napomene').scrollIntoView({behavior: 'smooth', block: 'start'}));
+
+function renderTime(bs){
+  const box = $('#vrijeme');
+  if (!owner) { box.hidden = true; return; }
+  box.hidden = false;
+  const T = cutTimes(cur), c = cutMap(cur);
+  if (!T.n) { $('#tdani').innerHTML = ''; $('#tst').innerHTML = ''; $('#trows').innerHTML = ''; $('#tnote').textContent = 'Za ovaj projekt nema zabilježenog vremena.'; return; }
+  const rows = bs.map(b => {
+    const ps = partsOf(b), cut = ps.filter(q => c.has(q.id));
+    const t = cut.reduce((s, q) => s + (T.per.get(q.id) || 0), 0);
+    return {b, n: ps.length, k: cut.length, t, done: boardDone(cur, b)};
+  });
+  const max = Math.max(1, ...rows.map(r => r.t));
+  const doneB = rows.filter(r => r.done && !free(r.b));
+  const hm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }, dani = new Map();
+  [...c.values()].filter(v => Number.isFinite(+v.at) && !v.pending).sort((a, z) => a.at - z.at).forEach(v => { const d = new Date(v.at), k = `${d.getDate()}. ${d.getMonth() + 1}.`, o = dani.get(k) || {a: v.at, n: 0}; o.z = v.at; o.n++; dani.set(k, o); });
+  $('#tdani').innerHTML = [...dani].map(([k, o]) => `<div class="tr"><div class="nm"><b>${esc(k)}</b><small>${esc(o.n)} kom</small></div><div class="od">${esc(hm(o.a))} – ${esc(hm(o.z))}</div><div class="v">${esc(dur(o.z - o.a))}</div></div>`).join('');
+  $('#tst').innerHTML = `<div><b>${esc(dur(T.total))}</b><span>bez pauza dužih od 30 min</span></div>
+    <div><b>${esc(dur(T.total / Math.max(1, T.n)))}</b><span>prosjek po komadu</span></div>
+    ${doneB.length ? `<div><b>${esc(dur(doneB.reduce((s, r) => s + r.t, 0) / doneB.length))}</b><span>prosjek po gotovoj ploči</span></div>` : ''}`;
+  $('#trows').innerHTML = rows.map(r => `<div class="tr">
+      <div class="nm"><b>${esc(bname(r.b))}</b><small>${esc(r.b.dekor)} · ${esc(r.k)}/${esc(r.n)}</small></div>
+      <div class="br"><i style="width:${(r.t / max * 100).toFixed(1)}%"></i></div>
+      <div class="v">${r.k ? esc(dur(r.t)) : '—'}${r.k ? `<small>${esc(dur(r.t / r.k))} / kom</small>` : ''}</div>
+    </div>`).join('');
+  $('#tnote').textContent = `Prvi komad ${when(T.first)}, zadnji ${when(T.last)}. Računa se iz vremena križanja: svaki komad dobije vrijeme od prethodnog prekriženog, a pauze duže od 30 min ne broje se.`;
+}
+
+function labelHTML(p, b, q){
+  const ks = kantOf(q), by = Object.fromEntries(ks.map(k => [k.s, k])), rot = num(q.rot);
+  // rubovi komada kako leži na ploči
+  let side = rot ? {t:'L1', b:'L2', l:'W1', r:'W2'} : {t:'W1', b:'W2', l:'L1', r:'L2'};
+  const wide = rot ? num(q.d) : num(q.s), high = rot ? num(q.s) : num(q.d), turn = high > wide;
+  // duža strana naljepnice uvijek uz dužu stranu komada: uspravan komad čita se odozdo prema gore
+  if (turn) side = {t: side.l, b: side.r, l: side.b, r: side.t};
+  const edge = k => by[side[k]] ? `<div class="e ${k}">${esc(by[side[k]].txt || 'kant')}</div>` : `<div class="o ${k}"></div>`;
+  const fs = (t, w, k, lo, hi) => Math.max(lo, Math.min(hi, w / (Math.max(String(t).length, 1) * k))).toFixed(2);
+  const nm = String(q.naziv ?? ''), mj = `${Math.max(wide, high)} × ${Math.min(wide, high)}`;
+  const el = [q.korpus, q.element].filter(Boolean).join(' · '), cu = [p.kupac, p.naziv].filter(Boolean).join(' · ');
+  const known = Array.isArray(q.kant) && typeof q.cnc === 'boolean';
+  return `<div class="lwrap"><div class="label" aria-label="Naljepnica">
+    ${edge('t')}${edge('b')}${edge('l')}${edge('r')}
+    <div class="no">${esc(num(q.br))}<small>br. komada</small></div>
+    <div class="rt">${q.cnc ? '<span class="tag">CNC</span>' : ''}${b.vlakno ? `<span class="gr"><b>${turn ? '↔' : '↕'}</b>god</span>` : ''}${known && !ks.length ? '<span>bez kanta</span>' : ''}</div>
+    <div class="bd">
+      <div><div class="nm" style="font-size:${fs(nm, 60, .46, 4.6, 8.6)}cqw">${esc(nm)}</div><div class="el" style="font-size:${fs(el, 60, .66, 2.7, 4)}cqw">${esc(el)}</div></div>
+      <div class="mj" style="font-size:${fs(mj, 84, .46, 10, 15)}cqw">${esc(mj)}</div>
+      <div><div class="cu" style="font-size:${fs(cu, 84, .56, 3, 4.6)}cqw">${esc(cu)}</div><div class="mt">${esc(bname(b))} · ${esc(b.dekor)} · ${esc(num(b.debljina))} mm</div></div>
+    </div>
+  </div></div>`;
+}
+
+function renderSide(b, q){
+  const p = projects.find(x => x.id === cur);
+  $('#hint').hidden = !!q; $('#lab').hidden = !q; $('#acts').hidden = !q;
+  if (!q || !p) return;
+  $('#lab').innerHTML = labelHTML(p, b, q);
+  const isCut = cutMap(cur).has(q.id);
+  $('#toggle').textContent = isCut ? 'Vrati kao neizrezano' : 'Označi kao izrezano';
+  $('#toggle').hidden = readOnly; $('#in3').hidden = !p.ima3d;
+}
+
+async function setCut(pid, q, b, on){
+  if (readOnly) { toast('Ovdje možeš samo gledati, križanje nije dopušteno.'); return false; }
+  const ref = db.doc('rez/' + pid + '~' + q.id), m = cutMap(pid), prev = m.get(q.id);
+  if (on) m.set(q.id, {part: q.id, pending: true}); else m.delete(q.id);
+  cuts.set(pid, m); renderProject(); renderHome();
+  try {
+    if (on) await ref.set({pid, part: q.id, ploca: num(b.n), at: Date.now()});
+    else await ref.delete();
+    return true;
+  } catch (e) {
+    if (on) m.delete(q.id); else if (prev) m.set(q.id, prev);
+    renderProject(); renderHome();
+    if (e && e.code === 'invalid_argument') { readOnly = true; renderProject(); toast('Ovdje možeš samo gledati, križanje nije dopušteno.'); }
+    else toast('Nije spremljeno. Provjeri internet pa pokušaj ponovno.');
+    return false;
+  }
+}
+
+function findPart(id){
+  const b = boardsOf(cur)[curBoard]; if (!b) return {};
+  return {b, q: partsOf(b).find(x => x.id === id)};
+}
+async function tapPart(id){
+  const {b, q} = findPart(id); if (!q) return;
+  sel = id;
+  if (cutMap(cur).has(id)) { renderProject(); return; }
+  const pid = cur;
+  const p = projects.find(x => x.id === pid);
+  if (!await setCut(pid, q, b, true)) return;
+  toast(`${num(q.br)} · ${q.naziv} prekrižen${usb && !dev ? ', ali pisač nije spojen' : ''}`, () => setCut(pid, q, b, false));
+  if (dev && p) printPart(p, b, q);
+}
+$('#svg').addEventListener('click', e => { const g = e.target.closest('[data-id]'); if (g) tapPart(g.dataset.id); });
+$('#plines').addEventListener('click', e => { const g = e.target.closest('[data-id]'); if (g) tapPart(g.dataset.id); });
+$('#boards').addEventListener('click', e => { const g = e.target.closest('[data-b]'); if (g) { curBoard = +g.dataset.b; sel = null; renderProject(); } });
+$('#donebox').addEventListener('click', e => { const g = e.target.closest('[data-next]'); if (g) { curBoard = +g.dataset.next; sel = null; renderProject(); scrollTo(0, 0); } });
+$('#toggle').addEventListener('click', () => {
+  const {b, q} = findPart(sel); if (!q) return;
+  setCut(cur, q, b, !cutMap(cur).has(q.id));
+});
+$('#open3').addEventListener('click', () => { location.hash = cur + '--3d'; });
+$('#in3').addEventListener('click', () => { const {q} = findPart(sel); if (q) { V3.ask(q); location.hash = cur + '--3d'; } });
+$('#back').addEventListener('click', () => { location.hash = ''; });
+
+/* ---------- baza (Supabase) i prijava ---------- */
+const SB = 'https://rmozeqylsvyiwmfyyiia.supabase.co', KEY = 'sb_publishable_69q59_FgJb4TzTFbEjJnVA_aXZaF7jp';
+let ses = null, refreshing = null, writes = 0, busy = 0;
+try { ses = JSON.parse(localStorage.getItem('krojenje-prijava') || 'null'); } catch (e) {}
+function keep(s){ ses = s ? {a: s.access_token, r: s.refresh_token, t: Date.now() + (s.expires_in || 3600) * 1000} : null;
+  try { ses ? localStorage.setItem('krojenje-prijava', JSON.stringify(ses)) : localStorage.removeItem('krojenje-prijava'); } catch (e) {} }
+async function auth(grant, body){
+  const r = await fetch(`${SB}/auth/v1/token?grant_type=${grant}`, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(Error('auth'), {status: r.status, code: j.error_code || ''});
+  keep(j);
+}
+const renew = () => refreshing ||= auth('refresh_token', {refresh_token: ses.r}).catch(e => { if (e.status === 400 || e.status === 401 || e.status === 403) { keep(null); showLogin('Prijavi se ponovno.'); } throw e; }).finally(() => { refreshing = null; });
+async function api(path, o = {}, again){
+  if (!ses) throw Error('prijava');
+  if (ses.t < Date.now() + 60000) await renew();
+  const r = await fetch(`${SB}/rest/v1/${path}`, {...o, headers: {apikey: KEY, Authorization: 'Bearer ' + ses.a, 'Content-Type': 'application/json', ...o.headers}});
+  if (r.status === 401 && !again) { await renew(); return api(path, o, true); }
+  if (!r.ok) throw Object.assign(Error('baza'), {code: r.status === 403 ? 'invalid_argument' : 'http_' + r.status});
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const polls = new Set();
+function live(path, map, every, ok, bad){
+  const s = {path, last: null, next: 0, run: false};
+  s.go = async () => {
+    if (s.run) return; s.run = true; s.next = Date.now() + every;
+    const w = writes;
+    try { const rows = await api(path), k = JSON.stringify(rows);
+      if (path.startsWith('rez') && (busy || w !== writes)) s.next = 0; // u međuvremenu je nešto prekriženo, čitaj ponovno
+      else if (k !== s.last) { s.last = k; ok({docs: rows.map(map), metadata: {fromCache: false}}); }
+    } catch (e) { if (s.last === null && ses) bad(e); }
+    s.run = false;
+  };
+  polls.add(s); s.go(); return () => polls.delete(s);
+}
+setInterval(() => { if (ses && !document.hidden) polls.forEach(s => { if (Date.now() >= s.next) s.go(); }); }, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) polls.forEach(s => { s.next = 0; }); });
+const row = r => ({id: r.id, data: () => r.data});
+const q$ = encodeURIComponent;
+const makeDb = () => ({
+  collection(c){
+    const m = c.match(/^projekti\/([^/]+)\/(ploce|model)$/);
+    if (c === 'projekti') return {onSnapshot: (ok, bad) => live('projekti?select=id,data', row, 20000, ok, bad)};
+    if (m) { const x = {onSnapshot: (ok, bad) => live(`${m[2]}?select=id,data&pid=eq.${q$(m[1])}&order=${m[2] === 'ploce' ? 'n' : 'id'}`, row, 60000, ok, bad)}; return {...x, orderBy: () => x}; }
+    return {where: (_, __, pid) => ({onSnapshot: (ok, bad) => live(`rez?select=pid,part,ploca,at&pid=eq.${q$(pid)}&order=part`, r => ({id: r.pid + '~' + r.part, data: () => r}), 6000, ok, bad)})};
+  },
+  doc(p){
+    const [pid, part] = p.slice(4).split('~');
+    const w = async (path, o) => { busy++; try { await api(path, o); } finally { busy--; writes++; polls.forEach(s => { if (s.path.startsWith('rez') && s.path.includes(q$(pid))) { s.last = null; s.next = 0; } }); } };
+    return {set: v => w('rez?on_conflict=pid,part', {method: 'POST', headers: {Prefer: 'resolution=merge-duplicates,return=minimal'}, body: JSON.stringify(v)}),
+      delete: () => w(`rez?pid=eq.${q$(pid)}&part=eq.${q$(part)}`, {method: 'DELETE', headers: {Prefer: 'return=minimal'}})};
+  }
+});
+function showLogin(m){ $('#login').hidden = false; $('#lmsg').textContent = m || ''; }
+$('#lform').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('#lbtn'); b.disabled = true; $('#lmsg').textContent = 'Prijavljujem…';
+  try { await auth('password', {email: $('#lmail').value.trim(), password: $('#lpass').value}); location.reload(); }
+  catch (x) { $('#lmsg').textContent = x.status === 400 ? 'Mail ili lozinka nisu točni.' : x.status === 429 ? 'Previše pokušaja. Pričekaj malo pa pokušaj ponovno.' : 'Prijava nije uspjela. Provjeri internet.'; b.disabled = false; }
+});
+
+/* ---------- pisač (USB, TSPL) ---------- */
+let dev = null, ep = 0, line = Promise.resolve();
+const usb = navigator.usb || null;
+function pstate(){ const b = $('#prn'); b.hidden = !usb; b.textContent = dev ? 'Pisač ✓' : 'Spoji pisač'; b.classList.toggle('off', !dev); $('#print').disabled = !dev; $('#print').hidden = !usb; }
+async function plug(d){
+  await d.open(); if (!d.configuration) await d.selectConfiguration(1);
+  const all = d.configuration.interfaces.flatMap(i => i.alternates.map(a => ({i, a, x: a.endpoints.find(e => e.direction === 'out' && e.type === 'bulk')}))).filter(o => o.x);
+  const m = all.find(o => o.a.interfaceClass === 7) || all[0]; if (!m) throw Error('uređaj nije pisač');
+  await d.claimInterface(m.i.interfaceNumber); if (m.a.alternateSetting) await d.selectAlternateInterface(m.i.interfaceNumber, m.a.alternateSetting);
+  dev = d; ep = m.x.endpointNumber; pstate();
+}
+$('#prn').addEventListener('click', async () => {
+  if (dev) { toast('Pisač je spojen: ' + (dev.productName || 'USB pisač')); return; }
+  try { await plug(await usb.requestDevice({filters: [{classCode: 7}]})); toast('Pisač je spojen.'); }
+  catch (e) { toast(e.name === 'NotFoundError' ? 'Pisač nije odabran. Provjeri kabel i je li pisač upaljen.' : 'Pisač se nije spojio: ' + e.message); }
+});
+if (usb) {
+  const auto = d => plug(d).catch(() => {});
+  usb.getDevices().then(l => { if (l[0]) auto(l[0]); }).catch(() => {});
+  usb.addEventListener('connect', e => { if (!dev) auto(e.device); });
+  usb.addEventListener('disconnect', e => { if (e.device === dev) { dev = null; pstate(); toast('Pisač je odspojen.'); } });
+}
+pstate();
+const lcv = document.createElement('canvas'); lcv.width = 800; lcv.height = 400;
+function labelCanvas(p, b, q){
+  const g = lcv.getContext('2d', {willReadFrequently: true}), C = '"Barlow Condensed",Arial,sans-serif', B = 'Barlow,Arial,sans-serif';
+  const by = Object.fromEntries(kantOf(q).map(k => [k.s, k])), rot = num(q.rot);
+  let side = rot ? {t:'L1', b:'L2', l:'W1', r:'W2'} : {t:'W1', b:'W2', l:'L1', r:'L2'};
+  const wide = rot ? num(q.d) : num(q.s), high = rot ? num(q.s) : num(q.d), turn = high > wide;
+  if (turn) side = {t: side.l, b: side.r, l: side.b, r: side.t};
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, 800, 400); g.fillStyle = g.strokeStyle = '#000'; g.textBaseline = 'middle';
+  const text = (s, x, y, size, w, max, f, al = 'center') => { s = String(s); g.textAlign = al; g.font = `${w} ${size}px ${f}`; const m = g.measureText(s).width; if (m > max) g.font = `${w} ${size * max / m}px ${f}`; g.fillText(s, x, y); };
+  const E = 38, M = 6; // traka 38 točaka (oko 4,8 mm), 0,75 mm od ruba
+  for (const k of ['t', 'b', 'l', 'r']) {
+    const v = k === 'l' || k === 'r', on = by[side[k]];
+    const x = k === 'r' ? 800 - M - E : M, y = k === 'b' ? 400 - M - E : M, w = v ? E : 800 - 2 * M, h = v ? 400 - 2 * M : E;
+    if (on) g.fillRect(x, y, w, h);
+    else { g.lineWidth = 3; g.setLineDash([12, 9]); g.beginPath(); if (v) { const X = k === 'l' ? M + 2 : 798 - M; g.moveTo(X, M); g.lineTo(X, 400 - M); } else { const Y = k === 't' ? M + 2 : 398 - M; g.moveTo(M, Y); g.lineTo(800 - M, Y); } g.stroke(); g.setLineDash([]); }
+  }
+  for (const k of ['t', 'b', 'l', 'r']) { const on = by[side[k]]; if (!on) continue; const v = k === 'l' || k === 'r';
+    g.save(); g.fillStyle = '#fff'; g.translate(k === 'l' ? M + E / 2 : k === 'r' ? 800 - M - E / 2 : 400, k === 't' ? M + E / 2 : k === 'b' ? 400 - M - E / 2 : 200); if (v) g.rotate(k === 'l' ? -Math.PI / 2 : Math.PI / 2); text(on.txt || 'kant', 0, 1, 25, 700, v ? 290 : 660, B); g.restore(); }
+  text(num(q.br), 96, 86, 66, 700, 84, C); text('br. komada', 96, 124, 20, 600, 84, B);
+  let ry = 72;
+  if (q.cnc) { g.fillRect(664, ry - 16, 80, 32); g.fillStyle = '#fff'; text('CNC', 704, ry + 1, 25, 700, 74, B); g.fillStyle = '#000'; ry += 38; }
+  if (b.vlakno) { text((turn ? '↔' : '↕') + ' god', 704, ry, 28, 700, 84, B); ry += 34; }
+  if (Array.isArray(q.kant) && !kantOf(q).length) text('bez kanta', 704, ry, 22, 700, 86, B);
+  text(q.naziv ?? '', 400, 84, 66, 700, 500, C);
+  text([q.korpus, q.element].filter(Boolean).join(' · '), 400, 134, 32, 700, 500, B);
+  text(`${Math.max(wide, high)} × ${Math.min(wide, high)}`, 400, 212, 118, 700, 660, C);
+  text([p.kupac, p.naziv].filter(Boolean).join(' · '), 400, 294, 36, 700, 660, B);
+  text(`${bname(b)} · ${b.dekor} · ${num(b.debljina)} mm`, 400, 334, 26, 600, 660, B);
+  return g;
+}
+function tspl(g){
+  const d = g.getImageData(0, 0, 800, 400).data, bits = new Uint8Array(40000).fill(255);
+  for (let i = 0; i < 320000; i++) if (d[i * 4] < 140) bits[i >> 3] &= ~(128 >> (i & 7));
+  const e = new TextEncoder(), h = e.encode('\r\nSIZE 100 mm,50 mm\r\nGAP 2 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nDENSITY 8\r\nCLS\r\nBITMAP 0,0,100,400,0,'), f = e.encode('\r\nPRINT 1,1\r\n');
+  const o = new Uint8Array(h.length + 40000 + f.length); o.set(h); o.set(bits, h.length); o.set(f, h.length + 40000); return o;
+}
+const fontsOk = Promise.race([Promise.all(['700 60px "Barlow Condensed"', '600 30px Barlow', '700 30px Barlow'].map(f => document.fonts.load(f, 'Aš×čćžđ'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
+const late = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Error('pisač ne odgovara')), 15000))]);
+function printPart(p, b, q){
+  return line = line.then(async () => {
+    if (!dev) throw Error('pisač nije spojen');
+    await fontsOk; const j = tspl(labelCanvas(p, b, q));
+    for (let i = 0; i < j.length; i += 4096) { const r = await late(dev.transferOut(ep, j.slice(i, i + 4096))); if (r.status !== 'ok') throw Error('USB ' + r.status); }
+    return true;
+  }).catch(e => { toast(`Naljepnica ${num(q.br)} nije ispisana: ${e.message}. Provjeri pisač pa dodirni „Ispiši naljepnicu”.`); return false; });
+}
+$('#print').addEventListener('click', async () => { const {b, q} = findPart(sel), p = projects.find(x => x.id === cur); if (q && p && await printPart(p, b, q)) toast('Naljepnica poslana na pisač.'); });
+
+/* ---------- 3D nacrt (projekti/{pid}/model: dijelovi iz .S3D datoteke) ---------- */
+const V3 = (() => {
+  const box = $('#v3'), st = $('#v3s'), models = new Map(), subs = new Set();
+  let pid = null, P = [], els = [], want = null, ren = null, S, cam, sun, V, root = null, q = 0;
+  let az = -.6, el = .3, dist = 9000, rad = 2000, tgt, fm = 0, only = '', ex = 0, pick = null, also = new Set(), boje = {}, all, ec = {}, labs = [];
+  const door = p => p.k === 'fronta' || p.k === 'rucka', board = p => !['rucka', 'noga', 'sipka'].includes(p.k);
+  const col = p => p.k === 'rucka' || p.k === 'noga' ? 0x30353a : p.k === 'sipka' ? 0x8b959b : p.m.startsWith('W960') ? 0xf6f5f1 : p.m.startsWith('HDF') ? 0xdccfb4 : boje[p.m] ? boje[p.m] : p.m[0] === 'H' ? 0xb98d5e : p.m[0] === 'F' ? 0x9a9a98 : 0xe2cf9a;
+  const dims = p => p.k === 'sipka' ? 'dužina ' + Math.max(...p.d) : /letvica/i.test(p.n) ? [p.d[0], p.d[2], p.d[1]].join(' × ') : p.d.join(' × ');
+  const nb = e => +(P.filter(p => p.i === e.i && board(p)).length > 2);
+  const norm = s => String(s ?? '').toLowerCase().replace(/[_\s]+/g, ' ').trim();
+  const msg = t => { $('#v3m').hidden = !t; $('#v3m').textContent = t || ''; };
+  const clean = l => (Array.isArray(l) ? l : []).filter(p => p && [p.a, p.b].every(x => Array.isArray(x) && x.length === 3 && x.every(Number.isFinite)) && Array.isArray(p.d))
+    .map(p => ({i: num(p.i), e: String(p.e ?? ''), n: String(p.n ?? ''), f: String(p.f ?? ''), k: String(p.k ?? ''), m: String(p.m || ' '), a: p.a, b: p.b, d: p.d.map(num)}));
+  function lib(){ return window.THREE ? Promise.resolve() : (lib.p ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.onload = ok; s.onerror = () => { lib.p = null; s.remove(); no(); }; document.head.append(s); })); }
+  function init(){
+    V = (...a) => new THREE.Vector3(...a); ren = new THREE.WebGLRenderer({antialias: true, alpha: true}); ren.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+    const cv = ren.domElement; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '3D nacrt'); st.prepend(cv);
+    S = new THREE.Scene(); cam = new THREE.PerspectiveCamera(28, 1, 50, 80000); tgt = V(); S.add(new THREE.HemisphereLight(0xffffff, 0x8a9096, .85)); sun = new THREE.DirectionalLight(0xffffff, .42); S.add(sun, sun.target);
+    const pt = new Map(); let mv = 0, g0 = null;
+    const two = () => { const [a, b] = [...pt.values()]; return {d: Math.hypot(a[0] - b[0], a[1] - b[1]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2}; };
+    const pan = (dx, dy) => { const k = 2 * dist * Math.tan(cam.fov * Math.PI / 360) / st.clientHeight; tgt.addScaledVector(V(1, 0, 0).applyQuaternion(cam.quaternion), -dx * k).addScaledVector(V(0, 1, 0).applyQuaternion(cam.quaternion), dy * k); };
+    const zoom = f => { dist = Math.min(rad * 14, Math.max(rad * .35, dist * f)); };
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); if (!pt.size) mv = 0; pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 2) { g0 = two(); mv = 99; } });
+    cv.addEventListener('pointermove', e => { const o = pt.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; pt.set(e.pointerId, [e.clientX, e.clientY]); mv += Math.abs(dx) + Math.abs(dy);
+      if (pt.size === 1) { if (e.shiftKey || e.buttons === 2) pan(dx, dy); else { az -= dx * .008; el = Math.max(-1.5, Math.min(1.55, el + dy * .008)); } }
+      else if (pt.size === 2) { const g = two(); if (g.d && g0.d) zoom(g0.d / g.d); pan(g.x - g0.x, g.y - g0.y); g0 = g; } req(); });
+    const up = e => { if (!pt.delete(e.pointerId)) return; if (pt.size === 2) g0 = two(); if (e.type !== 'pointerup' || pt.size || mv >= 8) return;
+      const r = cv.getBoundingClientRect(), c = new THREE.Raycaster(); c.setFromCamera({x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2}, cam);
+      const h = c.intersectObjects(P.filter(p => p.o.visible && !(fm === 1 && door(p))).map(p => p.o), false)[0]; tell(h ? h.object.userData : null); };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('contextmenu', e => e.preventDefault());
+    cv.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.1 : 1 / 1.1); req(); }, {passive: false});
+    const ro = new ResizeObserver(size); ro.observe(st);
+  }
+  const req = () => { q ||= requestAnimationFrame(draw); };
+  function draw(){ q = 0; if (!ren || box.hidden) return;
+    cam.position.copy(tgt).addScaledVector(V(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)), dist); cam.lookAt(tgt); cam.updateMatrixWorld();
+    sun.position.copy(tgt).add(V(Math.sin(az + .35), .75, Math.cos(az + .35)).multiplyScalar(5000)); sun.target.position.copy(tgt); ren.render(S, cam);
+    const w = st.clientWidth, h = st.clientHeight;
+    labs.forEach(l => { const v = l.c.clone(); if (ex) v.addScaledVector(l.c.clone().sub(all), ex * .45); v.project(cam); l.o.hidden = only !== '' || !!pick; l.o.style.transform = `translate(${((v.x + 1) / 2 * w).toFixed(1)}px,${((1 - v.y) / 2 * h).toFixed(1)}px) translate(-50%,-50%)`; });
+  }
+  function place(){ P.forEach(p => { const D = door(p), m = p.o.material, t = D && fm === 1 && !also.has(p); p.o.visible = (only === '' || p.i === only) && (!(D && fm === 2) || also.has(p));
+      p.o.position.copy(p.c); if (ex) { if (only === '') p.o.position.addScaledVector(ec[p.i].clone().sub(all), ex * .45); p.o.position.addScaledVector(p.c.clone().sub(ec[p.i]), ex * .35); if (D) p.o.position.z += 450 * ex; }
+      m.transparent = t; m.opacity = t ? .3 : 1; m.depthWrite = !t; m.color.setHex(also.has(p) ? 0xfe8c12 : col(p)); m.needsUpdate = true; }); req(); }
+  function fit(){ if (!ren || !P.length) return; const b = new THREE.Box3(); P.forEach(p => { if (p.o.visible) { const h = p.s.clone().multiplyScalar(.5); b.expandByPoint(p.o.position.clone().sub(h)); b.expandByPoint(p.o.position.clone().add(h)); } }); if (b.isEmpty()) return; b.getCenter(tgt);
+    const f = V(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)), r = V(Math.cos(az), 0, -Math.sin(az)), u = f.clone().cross(r), t = Math.tan(cam.fov * Math.PI / 360); let D = 0;
+    for (let i = 0; i < 8; i++) { const v = V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(tgt); D = Math.max(D, v.dot(f) + Math.max(Math.abs(v.dot(u)) / t, Math.abs(v.dot(r)) / (t * cam.aspect))); }
+    rad = b.getSize(V()).length() / 2; dist = D * 1.05; req(); }
+  function size(){ const w = st.clientWidth, h = st.clientHeight; if (!w || !h || !ren) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(); }
+  function tell(p, L){ pick = p; also = new Set(L || (p ? [p] : [])); const nm = i => els.find(e => e.i === i)?.t || '';
+    $('#v3i').innerHTML = p ? `<b>${esc(nm(p.i))} · ${esc(p.n)}</b>${p.k === 'rucka' || p.k === 'noga' ? '<span>crtano približno</span>' : `<strong>${esc(dims(p))} mm</strong><span>${esc(p.k === 'sipka' ? 'šipka' : p.m)}${also.size > 1 ? ` · isti komad ide na ${also.size} mjesta` : ''}</span>`}`
+      : only !== '' ? `<b>${esc(nm(only))}</b><span>Dodirni ploču na slici ili u popisu.</span>` : '<b>Dodirni ploču za mjeru</b><span>Ili odaberi element s popisa.</span>';
+    list(); place(); }
+  function list(){ const L = $('#v3l'), top = L.scrollTop;
+    if (only === '') L.innerHTML = '<h3>Elementi</h3>' + [...els].sort((x, y) => nb(y) - nb(x) || x.t.localeCompare(y.t, 'hr')).map(e => `<button data-e="${e.i}">${esc(e.t)}<span>${P.filter(p => p.i === e.i && board(p)).length} pl.</span></button>`).join('');
+    else L.innerHTML = '<button data-e="">‹ Cijeli projekt</button><h3>Dijelovi</h3>' + P.map((p, i) => [p, i]).filter(([p]) => p.i === only && (board(p) || p.k === 'sipka')).map(([p, i]) => `<button data-i="${i}" aria-pressed="${also.has(p)}">${esc(p.n)}<span>${esc(dims(p))}</span></button>`).join('');
+    L.scrollTop = top; }
+  function build(){
+    if (root) { S.remove(root); root.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); } labs.forEach(l => l.o.remove()); labs = []; root = new THREE.Group(); S.add(root);
+    els = []; P.forEach(p => { if (!els.some(e => e.i === p.i)) els.push({i: p.i, e: p.e}); }); const cnt = {}, no = {}; els.forEach(e => cnt[e.e] = (cnt[e.e] || 0) + 1); els.forEach(e => { e.t = cnt[e.e] > 1 ? `${e.e} (${no[e.e] = (no[e.e] || 0) + 1})` : e.e; });
+    const bb = L => { const b = new THREE.Box3(); L.forEach(p => { b.expandByPoint(V(...p.a)); b.expandByPoint(V(...p.b)); }); return b; };
+    all = bb(P).getCenter(V()); ec = {};
+    els.forEach(e => { const L = P.filter(p => p.i === e.i), b = bb(L); ec[e.i] = b.getCenter(V()); if (L.filter(board).length > 2) { const o = document.createElement('div'); o.className = 'v3lb'; o.textContent = e.t; st.append(o); const c = ec[e.i].clone(); c.z = b.max.z; labs.push({o, c}); } });
+    P.forEach(p => { const a = V(...p.a); p.s = V(...p.b).sub(a); p.c = a.addScaledVector(p.s, .5); const g = new THREE.BoxGeometry(p.s.x, p.s.y, p.s.z);
+      p.o = new THREE.Mesh(g, new THREE.MeshLambertMaterial({color: col(p), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1})); p.o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({color: 0x2b343a, transparent: true, opacity: .65}))); p.o.userData = p; root.add(p.o); });
+  }
+  const find = q => { const D = [num(q.d), num(q.s)].sort((a, b) => a - b), n = norm(q.naziv), e = norm(q.element), kp = norm(q.korpus);
+    if (n.startsWith('letvica')) return P.filter(p => norm(p.n) === 'letvica' && norm(p.e) === e); // trake se poslije lijepe i režu u letvice
+    const c = P.filter(p => board(p) && norm(p.n) === n && [...p.d.slice(0, 2)].sort((a, b) => a - b).every((v, i) => Math.abs(v - D[i]) <= 6)), s = c.filter(p => kp ? norm(p.e) === kp && norm(p.f) === e : norm(p.e) === e || norm(p.f) === e); return s.length ? s : c.length === 1 ? c : []; };
+  async function show(){
+    const M = models.get(pid); if (!M || box.hidden) return; const L = M.L; const id = pid;
+    if (!L.length) { msg('Za ovaj projekt još nema 3D nacrta.'); return; }
+    try { await lib(); if (!ren) init(); } catch (e) { msg('3D se nije učitao. Provjeri internet pa otvori ponovno.'); return; }
+    if (id !== pid || box.hidden) return;
+    msg(''); boje = M.boje; P = L.map(p => ({...p})); only = ''; pick = null; build();
+    if (want) { const L = find(want), p = L[0]; if (p) { only = L.every(x => x.i === p.i) && !door(p) ? p.i : ''; fm = door(p) ? 0 : 2; press(); size(); tell(p, L); fit(); } else { size(); tell(null); fit(); toast('Taj komad ne mogu pouzdano naći u 3D nacrtu.'); } want = null; } else { size(); tell(null); fit(); }
+  }
+  const press = () => $('#v3d').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === fm));
+  $('#v3d').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fm = +b.dataset.f; press(); if (P.length) place(); });
+  $('#v3v').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [az, el] = b.dataset.v.split(',').map(Number); fit(); });
+  $('#v3e').addEventListener('input', e => { ex = e.target.value / 100; if (P.length) { place(); fit(); } });
+  $('#v3l').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) { const p = P[+b.dataset.i]; tell(p === pick ? null : p); } else { only = b.dataset.e === '' ? '' : +b.dataset.e; if (only !== '' && fm === 0) { fm = 2; press(); } $('#v3l').scrollTop = 0; tell(null); fit(); } });
+  $('#v3x').addEventListener('click', () => { const p = projects.find(x => x.id === pid); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = p && p.samo3d ? '' : pid || ''; });
+  $('#v3f').addEventListener('click', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => toast('Cijeli ekran ovdje nije dopušten. Na računalu pritisni F11.')); });
+  if (!document.documentElement.requestFullscreen) $('#v3f').hidden = true;
+  return {
+    ask(q){ want = q; },
+    open(id){ const p = projects.find(x => x.id === id); $('#v3t').textContent = [p?.kupac, p?.naziv].filter(Boolean).join(' · '); if (pid === id && !box.hidden) return;
+      const same = pid === id && P.length; pid = id; box.hidden = false; document.body.style.overflow = 'hidden'; if (!same) { fm = 0; ex = 0; $('#v3e').value = 0; press(); az = -.6; el = .3; }
+      if (!models.has(id)) { msg('Učitavam 3D…'); P = []; $('#v3l').innerHTML = ''; $('#v3i').innerHTML = ''; }
+      if (!subs.has(id)) { subs.add(id); db.collection('projekti/' + id + '/model').onSnapshot(s => { const c = {}; s.docs.forEach(d => Object.entries((d.data() || {}).boje || {}).forEach(([k, v]) => { if (/^#[0-9a-f]{6}$/i.test(v)) c[k] = parseInt(v.slice(1), 16); })); models.set(id, {L: s.docs.flatMap(d => clean((d.data() || {}).dijelovi)), boje: c}); if (pid === id) show(); }, () => { subs.delete(id); if (pid === id) msg('3D nacrt se ne može učitati.'); }); }
+      show(); },
+    close(){ if (box.hidden) return; box.hidden = true; document.body.style.overflow = ''; }
+  };
+})();
+
+/* ---------- routing & start ---------- */
+function route(){
+  const raw = location.hash.slice(1), d3 = raw.endsWith('--3d'), h = d3 ? raw.slice(0, -4) : raw;
+  const hp = projects.find(p => p.id === h);
+  if (d3 && hp && hp.ima3d) { if (!hp.samo3d) openProject(h); V3.open(h); return; }
+  V3.close();
+  if (hp && hp.samo3d) { location.hash = h + '--3d'; return; }
+  if (h && okId(h) && projects.some(p => p.id === h)) { openProject(h); return; }
+  cur = null; $('#proj').hidden = true; $('#home').hidden = false; $('#back').hidden = true;
+  $('#crumb').textContent = 'Krojenje'; renderHome();
+}
+addEventListener('hashchange', route);
+
+const fail = msg => { $('#hstate').hidden = false; $('#hstate').textContent = msg; };
+const timer = setTimeout(() => { if (!loaded) fail('Ne mogu dohvatiti krojne liste. Provjeri internet, podaci će se pojaviti čim veza proradi.'); }, 10000);
+(async () => {
+  if (!ses) { clearTimeout(timer); fail(''); showLogin(); return; }
+  db = makeDb();
+  api('rpc/moja_uloga', {method: 'POST', body: '{}'}).then(u => {
+    if (!u) { keep(null); showLogin('Ovaj mail nema pristup Krojenju.'); return; }
+    owner = u === 'vlasnik'; if (owner) { renderHome(); if (cur) renderProject(); }
+  }).catch(() => {});
+  db.collection('projekti').onSnapshot(snap => {
+    projects = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(p => okId(p.id));
+    if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); }
+    projects.forEach(p => subscribeCuts(p.id));
+    renderHome(); route();
+  }, () => { clearTimeout(timer); fail('Krojne liste se ne mogu učitati.'); });
+})();
+}
+</script>
+</body>
+</html>
