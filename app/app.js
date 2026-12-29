@@ -198,7 +198,7 @@ function vTjedan(){
   const t=today(),pr=provjere(),mine=active().filter(p=>p.tko===ja()&&p.korak).sort((a,b)=>(b.vazno-a.vazno)||((a.do_kada||'9')<(b.do_kada||'9')?-1:1)),jv=javi();
   return `${heroHTML()}
   ${weekHTML()}
-  <div class="cols">
+  <div class="cols mas">
   <section class="sec"><header><h2>Treba riješiti</h2>${pr.length>5?`<button class="btn ghost" data-a="sve">${showAll?'Manje':'Svih '+pr.length}</button>`:''}</header><div class="list">${(showAll?pr:pr.slice(0,5)).map(provRow).join('')||'<p class="empty">Ništa ne kasni i ništa ne fali.</p>'}</div></section>
   ${pipeHTML()}
   <section class="sec"><header><h2>Tvoji sljedeći koraci</h2></header><div class="list">${mine.slice(0,8).map(p=>`<a class="row" href="#posao/${p.id}">${tile(vrstaPosla(p))}<div><strong>${esc(p.korak)}</strong><small>${esc(short(p))}</small></div>${p.do_kada?`<span class="tag ${p.do_kada<t?'r':p.do_kada===t?'w':''}">${rel(p.do_kada)}</span>`:p.vazno?'<span class="tag w">važno</span>':''}</a>`).join('')||'<p class="empty">Nemaš otvorenih koraka.</p>'}</div></section>

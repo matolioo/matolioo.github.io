@@ -160,3 +160,5 @@ main.in>*{animation:in .32s cubic-bezier(.2,.7,.2,1) both}main.in>*:nth-child(2)
 @media(max-width:899px){.me{display:none}.hero{background-position:58% 40%}.hero::before{background:linear-gradient(180deg,#07272bd1 0,#07272b8c 50%,#07272b80 72%,#07272be6)}.top>.jt{gap:14px}.rad .hero{min-height:250px}}
 .btn.plan{background:var(--card);box-shadow:var(--sh);margin-right:4px}@media(max-width:899px){.whead h2{flex:1 1 100%}.whead .plan{margin-right:auto}}
 .msg textarea{min-height:172px;field-sizing:content}
+.mas{display:block;columns:370px;column-gap:24px}.mas>.sec{break-inside:avoid;margin-bottom:28px;padding:1px}
+@media(min-width:900px){.msg textarea{min-height:104px}.day{min-height:190px}.contact .btn.ghost{flex:none!important;margin-left:auto}.msg .contact .btn:not(.ghost){flex:0 1 auto;min-width:104px}}
