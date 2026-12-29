@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuCasa</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://rmozeqylsvyiwmfyyiia.supabase.co; connect-src https://rmozeqylsvyiwmfyyiia.supabase.co; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png">
+<meta name="apple-mobile-web-app-title" content="SuCasa">
+<meta name="theme-color" content="#f2f6f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1819" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div id="login" hidden>
+  <form id="lform">
+    <span class="logo"><img src="/slike/logo.png" alt="SuCasa Design" width="231" height="60"></span>
+    <label>Mail<input id="lmail" type="email" autocomplete="username" required></label>
+    <label>Lozinka<input id="lpass" type="password" autocomplete="current-password" required></label>
+    <button class="btn main" id="lbtn">Prijavi se</button>
+    <p id="lmsg" role="status"></p>
+  </form>
+</div>
+<div id="app" hidden>
+  <aside>
+    <span class="logo"><img src="/slike/logo.png" alt="SuCasa Design" width="185" height="48"></span>
+    <nav id="nav" aria-label="Izbornik"></nav>
+    <button id="me" class="me" data-a="postavke"></button>
+  </aside>
+  <main id="main" tabindex="-1"><p class="empty">Učitavam…</p></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
